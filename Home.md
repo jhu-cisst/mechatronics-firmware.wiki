@@ -6,6 +6,13 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * **diagnostic**: diagnostic firmware, the DAC output is controlled by rotary switch 
 * **chipscope**: includes all generated ICON and ILA cores for debugging
 
+
+## Documentation
+* How to install Xilinx ISE on Linux
+* [FPGA Debug: ChipScope](FPGA_ChipScope)
+* [How to program the FPGA controller board](https://trac.lcsr.jhu.edu/mechatronics/wiki/ProgramFPGA)
+
+
 ## git svn notes
 
 Check [here](https://github.com/jhu-cisst/cisst/wiki/tutorial_start_git) for how to use git: 
