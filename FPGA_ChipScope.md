@@ -1,5 +1,5 @@
 ## About this page
-We used ChipScope Pro from Xilinx as a debugging during the firmware development. This pages serves two roles: a brief introduction and tutorial to ChipScope and a list of resources. 
+We use ChipScope Pro from Xilinx as a debugging tool during the firmware development. 
 
 ## Install and Run ChipScope
 #### Windows 
@@ -30,18 +30,7 @@ How to install Xilinx ISE on Linux
 https://github.com/lerwys/Installation_instructions/blob/master/FPGA_TOOLS_log
 
 
-## ChipScope
-Brief concepts is introduced here
-
-## Tutorial 
-In general, 
-
-``` Verilog
-wire[31:0] reg_debug
-```
-
-
-## Reference 
+## Documentation and Tutorial 
 #### Official Documentation
  * ChipScope [User Guide](http://www.xilinx.com/support/documentation/sw_manuals/xilinx13_1/chipscope_pro_sw_cores_ug029.pdf)
  * Datasheet for each cores
@@ -56,3 +45,8 @@ wire[31:0] reg_debug
     * http://www-inst.eecs.berkeley.edu/~cs150/sp13/resources/ChipScope.pdf
  * NOTE: Both of them are good. 
 
+
+## Project 
+All the debugging code is `chipscope` branch. IP cores generated using `coregen` is under directory `ipcore_dir`, which includes verilog synthesis wrapper for ICON and ILAs. Sample code that shows how to instantiate and connect these cores are `FireWire.v` under `Verilog` folder.  
+
+**Sample**: [FireWire.v in chipscope branch](https://github.com/jhu-cisst/mechatronics-firmware/blob/chipscope/FPGA1394_QLA/Verilog/FireWire.v)
