@@ -9,7 +9,7 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 
 ## Documentation
 * How to install Xilinx ISE on Linux
-* [FPGA Debug: ChipScope](FPGA_ChipScope)
+* [FPGA Debug: ChipScope](wiki/FPGA_ChipScope)
 * [How to program the FPGA controller board](https://trac.lcsr.jhu.edu/mechatronics/wiki/ProgramFPGA)
 
 
