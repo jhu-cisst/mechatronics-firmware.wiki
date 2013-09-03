@@ -25,7 +25,7 @@ The boards can always be programmed via the JTAG interface, which requires the f
 
 ### Getting FPGA code 
  ```
-    svn co https://svn.lcsr.jhu.edu/mechatronics/trunk/Firmware/FPGA1394_QLA/ FPGA1394_QLA
+    git clone git@github.com:jhu-cisst/mechatronics-firmware.git 
  ```
 
 ### About Xilinx ISE project 
@@ -52,7 +52,7 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
    * Create .ucf file: http://www.xilinx.com/itp/xilinx10/books/docs/qst/qst.pdf
    * NOTE: .ucf file is linked to one top-module configuration, so if you change your project top module then chances are you need to create a new .ucf file or just relink the existing ucf file to your new top module by adding the source file to the top-module.
  * .mcs file
-   * Tutorial: [http://www.digilentinc.com/Data/Documents/Tutorials/MCS%20File%20Creation%20with%20Xilinx%20ISE%20Tutorial.pdf How to create .mcs file using Xilinx iMPACT] from Digilent Inc 
+   * Tutorial: [How to create .mcs file using Xilinx iMPACT](http://www.digilentinc.com/Data/Documents/Tutorials/MCS%20File%20Creation%20with%20Xilinx%20ISE%20Tutorial.pdf) from Digilent Inc 
    * FPGA (XC6S45)  -- SPI -- PROM (M25P16)  
      * Step 1: choose '''SPI Flash''' -> '''Configure Single FPGA''', then click '''Add''' button
      * Step 2: select '''16 Mb''', then click '''Add''' button
@@ -78,7 +78,7 @@ The fastest method to program a blank board is to use the above method to first 
 
 ## Renaming a Xilinx project 
 
- * '''Step 1''': Rename old.xise and old.ipf to new.xise and new.ipf
- * '''Step 2''': Relink new.ipf file to the new project, Compile & Download & Test
- * '''Step 3''': Rename top-module name and relink .ucf to this new top module and Compile it
- * '''Step 4''': In iMPACT, regenerate .mcs file and download
+ * **Step 1**: Rename old.xise and old.ipf to new.xise and new.ipf
+ * **Step 2**: Relink new.ipf file to the new project, Compile & Download & Test
+ * **Step 3**: Rename top-module name and relink .ucf to this new top module and Compile it
+ * **Step 4**: In iMPACT, regenerate .mcs file and download
