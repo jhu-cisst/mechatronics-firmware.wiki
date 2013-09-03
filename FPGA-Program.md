@@ -1,6 +1,6 @@
-= How to program the FPGA controller board =
+# How to program the FPGA controller board 
 
-== Updating the Firmware ==
+## Updating the Firmware 
 
 If your FPGA board has already been programmed, you can reprogram it via the Firewire interface. This provides the following benefits:
  * No special cable is needed
@@ -9,29 +9,29 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
   * Note that official versions of the FPGA1394-QLA.mcs file are in the SVN repository [source:trunk/Firmware/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs here].
 
 To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
-{{{
+```sh
   ./pgm1394 <board-id> [<mcs-file>] [-pP]
-}}}
+```
 where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (default is `FPGA1394-QLA.mcs`), and `P` is the IEEE-1394 (Firewire) port number (default is 0).
 
-== Programming Setup ==
+## Programming Setup 
 
 The boards can always be programmed via the JTAG interface, which requires the following hardware and software:
 
  * Xilinx JTAG-USB Programming Cable: The one from Digilent Inc. works fine. http://www.digilentinc.com/Products/Detail.cfm?Prod=XUP-USB-JTAG
  * Computer with Xilinx ISE: Xilinx has free ISE WebPACK tool. http://www.xilinx.com/support/download/index.htm
 
-== FPGA Firmware ==
+## FPGA Firmware 
 
-=== Getting FPGA code ===
- {{{
+### Getting FPGA code 
+ ```
     svn co https://svn.lcsr.jhu.edu/mechatronics/trunk/Firmware/FPGA1394_QLA/ FPGA1394_QLA
- }}}
+ ```
 
-=== About Xilinx ISE project ===
+### About Xilinx ISE project 
 If you are familiar with ISE and FPGA you can skip this chapter, otherwise the following info would be useful to you. 
 
-==== File structure ====
+#### File structure 
  * FPGA1394_QLA
    * Simulation: simulation codes (xxx.do) are in this folder
    * Verilog: 
@@ -40,7 +40,7 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
    * FPGA1394-QLA.ipf: iMPACT Programming File
    * FPGA1394-QLA.xise: ISE project file
 
-==== File type ====
+#### File type
  * .xise file
    * Xilinx ISE project file 
    * NOTE: if you want to open a xise file created by newer version, one hack is to edit the .xise file using a text editor and change the ISE version number. 
@@ -62,7 +62,7 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
    * Some background info about .mcs file: 
      * http://forums.xilinx.com/t5/General-Technical-Discussion/MCS-Vs-BIN-file/td-p/69302
 
-== "Compiling" & Programming FPGA ==
+## "Compiling" & Programming FPGA 
 
  1. Generate PROM file
  2. Open iMPACT downloader 
@@ -76,7 +76,7 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
 The fastest method to program a blank board is to use the above method to first program the FPGA chip and then use the Firewire programmer (`pgm1394`) to program the PROM.
 
 
-== Renaming a Xilinx project ==
+## Renaming a Xilinx project 
 
  * '''Step 1''': Rename old.xise and old.ipf to new.xise and new.ipf
  * '''Step 2''': Relink new.ipf file to the new project, Compile & Download & Test
