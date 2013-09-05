@@ -5,6 +5,7 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * **master**: master branch, which syncs with https://svn.lcsr.jhu.edu/mechatronics/trunk/Firmware/
 * **diagnostic**: diagnostic firmware, the DAC output is controlled by rotary switch 
 * **chipscope**: includes all generated ICON and ILA cores for debugging
+* **broadcast**: play ground for broadcast communication 
 
 
 ## Documentation
