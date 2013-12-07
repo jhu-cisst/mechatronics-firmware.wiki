@@ -16,7 +16,12 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * [FPGA firmware release note](wiki/FPGA-Release-Note)
 
 
-## git svn notes
+## Notes
+### Tags 
+Because this project is ported form SVN, Rev 1 to 3 are tagged following svn convention.  
+Starting from Rev 4, we will use git way to tag releases, which is to create tag for each release. 
+
+### git svn notes
 
 Check [here](https://github.com/jhu-cisst/cisst/wiki/Getting-started-git) for how to use git: 
 
