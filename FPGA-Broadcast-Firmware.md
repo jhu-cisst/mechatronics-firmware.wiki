@@ -27,6 +27,10 @@ NOTE:
   * The broadcast mode will be turned on by default, assuming all boards have been upgraded to Rev. 4 firmware 
   * To disable broadcast mode, use FirewirePort.SetUsebroadcast(false) in ScanNodes()
 
+**NOTE**  
+Some 1394 controller cards might have issue with this firmware e.g. T530 Richo R5C832 card 
+Uncomment code block in FirewirePort::ReadAllBoardsBroadcast(void) to use this firmware. 
+
 ## Packet Format 
 
 ### Broadcast Packet from PC
