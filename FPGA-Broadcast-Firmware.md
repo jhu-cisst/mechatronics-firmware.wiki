@@ -6,13 +6,13 @@ PC ---  FPGA --  HUB
    \    FPGA  / 
 ```
 The process contains the following major steps  
-1. PC sends special broadcast quadlet write packet to trigger broadcast read.  
-2. FPGA broadcasts its status out sequentially based on node id (TDMA like)   
-3. FPGA caches status locally   
-4. PC uses asynchronous read to read all boards status   
-5. PC does computation  
-6. PC broadcasts write commands  
-7. FPGA extracts command data targeted at it   
+ * PC sends special broadcast quadlet write packet to trigger broadcast read.  
+ * FPGA broadcasts its status out sequentially based on node id (TDMA like)   
+ * FPGA caches status locally   
+ * PC uses asynchronous read to read all boards status   
+ * PC does computation  
+ * PC broadcasts write commands  
+ * FPGA extracts command data targeted at it   
 
 NOTE: 
 * all boards are hub-capable 
