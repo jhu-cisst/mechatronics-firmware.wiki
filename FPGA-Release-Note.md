@@ -1,5 +1,10 @@
 # FPGA firmware release note
 
+### Rev 4.0 Release soon 
+ * Added 25AA128 module (PROM on QLA board): byte R/W and block R/W
+ * UART: a module echos input back to PC
+ * Add support for broadcast mode, details can be found in TODO 
+
 ### [Rev 3.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/FPGA1394_QLA/Rev3)
  * Changed feedback motor current check that was introduced in Rev 2
    * Disable motor power if magnitude of measured current is more than 440 mA larger than commanded current for 50 msec, except when:
