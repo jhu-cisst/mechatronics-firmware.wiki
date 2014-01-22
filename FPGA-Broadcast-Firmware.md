@@ -5,14 +5,27 @@ A special version firmware supports using asynchronous broadcast to reduce gener
 PC ---  FPGA --  HUB 
    \    FPGA  / 
 ```
-The process contains four major steps 
-1. PC broadcast write commands to all FPGA boards 
-2. FPGA extracts information targeted at it and broadcast its status at a fixed time offset
-3. HUB capable node caches broad information
-4. PC requests state for all boards at once from HUB capable node
+The process contains the following major steps  
+1. PC sends special broadcast quadlet write packet to trigger broadcast read.
+2. FPGA broadcasts its status out sequentially based on node id (TDMA like) 
+3. FPGA caches status locally 
+4. PC uses asynchronous read to read all boards status 
+5. PC does computation 
+6. PC broadcasts write commands 
+7. FPGA extracts command data targeted at it
 
 NOTE: 
 * all boards are hub-capable 
+
+## Install and Use 
+* Upgrade firmware to Rev. 4 
+  * Download firmware from TODO  
+  * Download Amp1394 from mechatronics-software 
+  * Download firmware to FPGA boards 
+* Software 
+  * Update Amp1394 library 
+  * The broadcast mode will be turned on by default, assuming all boards have been upgraded to Rev. 4 firmware 
+  * To disable broadcast mode, use FirewirePort.SetUsebroadcast(false) in ScanNodes()
 
 ## Packet Format 
 
