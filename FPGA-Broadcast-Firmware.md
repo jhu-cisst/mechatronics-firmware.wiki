@@ -16,10 +16,8 @@ Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have impl
 
 
 ## Broadcast Protocol 
-The following figure summarizes the protocol. 
-![Broadcast Protocol](https://raw.github.com/wiki/jhu-cisst/mechatronics-firmware/assets/broadcast_model.png)
-
-The process contains the following major steps  
+![Broadcast Protocol](assets/broadcast_model.png)  
+The protocol contains the following major steps  
  * PC sends special broadcast quadlet write packet to trigger broadcast read.  
  * FPGA broadcasts its status out sequentially based on node id (TDMA like)   
  * FPGA caches status locally   
