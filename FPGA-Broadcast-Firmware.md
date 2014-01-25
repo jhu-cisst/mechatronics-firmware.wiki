@@ -1,10 +1,24 @@
 ## About
-A special version firmware supports using asynchronous broadcast to reduce general I/O time. 
-```
-   /    FPGA  \
-PC ---  FPGA --  HUB 
-   \    FPGA  / 
-```
+A special version firmware supports using asynchronous broadcast to reduce general I/O time. At JHU, we are able to run a four arm da Vinci system at 6 kHz. 
+
+## How to Install
+* Upgrade firmware to Rev. 4 
+  * Download firmware from 
+  * Download Amp1394 from mechatronics-software
+  * Download firmware to FPGA boards 
+* Software 
+  * Update Amp1394 library 
+  * The broadcast mode will be turned on by default, assuming all boards have been upgraded to Rev. 4 firmware 
+  * To disable broadcast mode, use _FirewirePort.SetUsebroadcast(false)_ 
+
+**NOTE**  
+Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have implementation issues and may drop packets, e.g. Richo R5C832 card used on Lenovo T530. If you met issues like packet dropping, please try uncomment code block in FirewirePort::ReadAllBoardsBroadcast(void) to use this firmware. Note, if you have this issue, very likely you can not verify firmware using _pgm1394_. 
+
+
+## Broadcast Protocol 
+The following figure summarizes the protocol. 
+![Broadcast Protocol](https://raw.github.com/wiki/jhu-cisst/mechatronics-firmware/assets/broadcast_model.png)
+
 The process contains the following major steps  
  * PC sends special broadcast quadlet write packet to trigger broadcast read.  
  * FPGA broadcasts its status out sequentially based on node id (TDMA like)   
@@ -16,20 +30,6 @@ The process contains the following major steps
 
 NOTE: 
 * all boards are hub-capable 
-
-## Install and Use 
-* Upgrade firmware to Rev. 4 
-  * Download firmware from TODO  
-  * Download Amp1394 from mechatronics-software 
-  * Download firmware to FPGA boards 
-* Software 
-  * Update Amp1394 library 
-  * The broadcast mode will be turned on by default, assuming all boards have been upgraded to Rev. 4 firmware 
-  * To disable broadcast mode, use FirewirePort.SetUsebroadcast(false) in ScanNodes()
-
-**NOTE**  
-Some 1394 controller cards might have issue with this firmware e.g. T530 Richo R5C832 card 
-Uncomment code block in FirewirePort::ReadAllBoardsBroadcast(void) to use this firmware. 
 
 ## Packet Format 
 
