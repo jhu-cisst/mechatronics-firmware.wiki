@@ -73,14 +73,8 @@ NOTE:
  * data block format is same as block read response, see [Interface Spec](https://github.com/jhu-cisst/mechatronics-software/wiki/InterfaceSpec)
 
 ### Hub Memory Format 
-```
-reg[31:0] hub_mem[15:0][15:0];    // memory for storing FPGA boards data 
-```
-* 32-bit(quadlet) two dimensional array caches FPGA board status 
-* 1st index is board ID
-* 2nd index is for data index 
+Hub memory is allocated as a 2048 bytes memory block with 9-bit address bit, each data is a quadlet. The high four address bits [8:5] is for FPGA board ID. Thus each FPGA needs to broadcast its status data block to its reserved address. See HubReg.v 
 
 ## Notes for Programming 
 * Hub node is automatically set as the last board added to the board list 
 * Use _ReadAllboardsBroadcast_ & _WriteAllboardsBroadcast_ instead _ReadAllBoards_ & _WriteAllBoards_
-* A dummy WriteAllboardsBroadcast is required to jump start the data pipeline 
