@@ -6,13 +6,29 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
-  * Note that official versions of the FPGA1394-QLA.mcs file are in the SVN repository [source:trunk/Firmware/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs here].
+  * Download the current firmware verison from [tag:FPGA1394_QLA](https://github.com/jhu-cisst/mechatronics-firmware/tree/FPGA1394_QLA). 
 
 To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
 ```sh
   ./pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
 where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (default is `FPGA1394-QLA.mcs`), and `P` is the IEEE-1394 (Firewire) port number (default is 0).
+
+Detailed Step: 
+```sh
+# download firmware Rev3 (02-13-2014), please download the current revision 
+cd ~/Downloads  
+wget https://github.com/jhu-cisst/mechatronics-firmware/blob/FPGA1394_QLA/Rev3/Generated/FPGA1394-QLA.mcs
+
+# program firmware
+cd ~/dev/cisst/build/saw/bin    # cd to pgm1394 path 
+./pgm1394 0 ~/Downloads/FPGA1394-QLA.mcs
+
+# 1 - press 1 to program firmware
+# 2 - press 2 to verify firmware
+# 3 - power-cycle the board 
+# 4 - use qladisp to verify firmware version
+```
 
 ## Programming Setup 
 
@@ -54,10 +70,10 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
  * .mcs file
    * Tutorial: [How to create .mcs file using Xilinx iMPACT](http://www.digilentinc.com/Data/Documents/Tutorials/MCS%20File%20Creation%20with%20Xilinx%20ISE%20Tutorial.pdf) from Digilent Inc 
    * FPGA (XC6S45)  -- SPI -- PROM (M25P16)  
-     * Step 1: choose '''SPI Flash''' -> '''Configure Single FPGA''', then click '''Add''' button
-     * Step 2: select '''16 Mb''', then click '''Add''' button
-     * Step 3: Choose filename and click '''OK''' button
-     * Step 4: Choose '''fpga_qla.bit''' to create the .mcs file
+     * Step 1: choose **SPI Flash** -> **Configure Single FPGA**, then click **Add** button
+     * Step 2: select **16 Mb**, then click **Add** button
+     * Step 3: Choose filename and click **OK** button
+     * Step 4: Choose **fpga_qla.bit** to create the .mcs file
      * Step 5: Select the SPI chip and Generate file (Left side panel)
    * Some background info about .mcs file: 
      * http://forums.xilinx.com/t5/General-Technical-Discussion/MCS-Vs-BIN-file/td-p/69302
@@ -71,7 +87,7 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
  5. Generate .mcs file 
  6. Load firmware
     1. To FPGA: select FPGA chip and program (fast but will lose after reboot)
-    2. To PROM: add SPI device and choose '''M25P16''' as the PROM chip then program it
+    2. To PROM: add SPI device and choose **M25P16** as the PROM chip then program it
 
 The fastest method to program a blank board is to use the above method to first program the FPGA chip and then use the Firewire programmer (`pgm1394`) to program the PROM.
 
