@@ -18,7 +18,7 @@ Detailed Step:
 ```sh
 # download firmware Rev3 (02-13-2014), please download the current revision 
 cd ~/Downloads  
-wget https://github.com/jhu-cisst/mechatronics-firmware/blob/FPGA1394_QLA/Rev3/Generated/FPGA1394-QLA.mcs
+wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev3/Generated/FPGA1394-QLA.mcs
 
 # program firmware
 cd ~/dev/cisst/build/saw/bin    # cd to pgm1394 path 
