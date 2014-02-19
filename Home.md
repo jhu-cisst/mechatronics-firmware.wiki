@@ -17,6 +17,8 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * **FPGA1394_QLA.ipf**: download file 
 * **FPGA1394_QLA.xise**: project file 
 
+Reference: 
+  * List of xilinx file suffixes: http://tinyurl.com/nbqhuna
 
 ## Documentation
 * [How to install Xilinx ISE on Linux](wiki/Install-Xilinx-ISE)
