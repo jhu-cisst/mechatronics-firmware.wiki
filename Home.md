@@ -8,14 +8,14 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * **broadcast**: play ground for broadcast communication 
 
 ## Files 
-* Generated: generated .mcs file for program 
-* Simulation: test bed file + old .do file
-* Veriog: verilog for all modules 
-* chipscope: chipscope project for debug purpose
+* **Generated**: generated .mcs file for program 
+* **Simulation**: test bed file + old .do file
+* **Veriog**: verilog for all modules 
+* **Chipscope**: chipscope project for debug purpose
    * some data bus and names 
-* ipcore_dir: generated ip cores 
-* FPGA1394_QLA.ipf: download file 
-* FPGA1394_QLA.xise: project file 
+* **ipcore_dir**: generated ip cores 
+* **FPGA1394_QLA.ipf**: download file 
+* **FPGA1394_QLA.xise**: project file 
 
 
 ## Documentation
