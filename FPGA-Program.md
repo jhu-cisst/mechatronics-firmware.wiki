@@ -30,6 +30,8 @@ cd ~/dev/cisst/build/saw/bin    # cd to pgm1394 path
 # 4 - use qladisp to verify firmware version
 ```
 
+**NOTE:** Step 3 is important, if you do not power-cycle the board, you will still read old firmware version in _qladisp_.
+
 ## Programming Setup 
 
 The boards can always be programmed via the JTAG interface, which requires the following hardware and software:
