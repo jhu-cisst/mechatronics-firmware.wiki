@@ -1,9 +1,13 @@
-# FPGA firmware release note
+FPGA firmware release notes
+=================================
 
 ### Rev 4.0 Release soon 
+ * Improved estimation of velocity from encoder feedback 
+ * Added support for broadcast communication between PC and FPGA boards 
+ * Added Encoder A, B, I input state to digital feedback (0x0A)
  * Added 25AA128 module (PROM on QLA board): byte R/W and block R/W
- * UART: a module echos input back to PC
- * Add support for broadcast mode, details can be found in TODO 
+ * Initial support for USB virtual COM port -- echos received character 
+ * Changed FireWire address for FPGA prom from 0xC0 to 0x2000 
 
 ### [Rev 3.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/FPGA1394_QLA/Rev3)
  * Changed feedback motor current check that was introduced in Rev 2
