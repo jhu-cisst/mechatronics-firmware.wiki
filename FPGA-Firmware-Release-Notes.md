@@ -1,7 +1,4 @@
-FPGA firmware release notes
-=================================
-
-### Rev 4.0 Release soon 
+### [Rev 4.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev4)
  * Improved estimation of velocity from encoder feedback 
  * Added support for broadcast communication between PC and FPGA boards 
  * Added Encoder A, B, I input state to digital feedback (0x0A)
