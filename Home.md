@@ -23,7 +23,7 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
-* [FPGA firmware release note](wiki/FPGA-Release-Note)
+* [FPGA firmware release note](wiki/FPGA-Firmware-Release-Notes)
 
 
 ## Reference
