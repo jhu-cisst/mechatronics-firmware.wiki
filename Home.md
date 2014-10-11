@@ -25,6 +25,10 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [FPGA firmware release note](wiki/FPGA-Firmware-Release-Notes)
 
+#### Ethernet-to-FireWire
+* [Eth1394 Firmware](wiki/Eth1394-Firmware)
+* [Eth1394 Packet Format](wiki/Eth1394-Packet-Format)
+* [Eth1394 SimulinkRT](wiki/Eth1394-SimulinkRT)
 
 ## Reference
 * List of xilinx file suffixes: 
