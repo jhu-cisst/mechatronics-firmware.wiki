@@ -28,7 +28,8 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 #### Ethernet-to-FireWire
 * [Eth1394 Firmware](wiki/Eth1394-Firmware)
 * [Eth1394 Packet Format](wiki/Eth1394-Packet-Format)
-* [Eth1394 SimulinkRT](wiki/Eth1394-SimulinkRT)
+* [Eth1394 Simulink Real-Time](wiki/Eth1394-SimulinkRT)
+* [Eth1394 Performance](wiki/Eth1394-Performance)
 
 ## Reference
 * List of xilinx file suffixes: 
