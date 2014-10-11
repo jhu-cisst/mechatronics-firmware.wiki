@@ -9,13 +9,14 @@ Terminology:
 ### Basic
 TODO: Put basic Ethernet Frame format here 
 
-### PC to Bridge
+### Format
+#### PC to Bridge
 TODO: Put PC to Bridge format
 
-### Bridge to PC
+#### Bridge to PC
 TODO: Put Bridge to PC packet format here 
 
-### Example 
+#### Example 
 
 Use Quadlet Read as an example 
 
