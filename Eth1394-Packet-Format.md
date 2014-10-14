@@ -154,14 +154,46 @@ The Ethernet frame looks like this:
 </tbody>
 </table>
 
-After receiving response for the quadlet read command, the Bridge construct an Ethernet frame based on the response.
+After receiving response for the quadlet read command, the Bridge constructs an Ethernet frame based on the response as this (the length for a quadlet read response is 20 bytes):
+
+<table>
+<thead>
+<tr>
+<th>Dest MAC</th>
+<th colspan="3">Source MAC</th>
+<th>Ethertype</th>
+<th>Data</th>
+<th>Checksum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 bytes</td>
+<td>4 bytes</td>
+<td>3 bits</td>
+<td>13 bits</td>
+<td>2 bytes</td>
+<td>20 bytes</td>
+<td>4 bytes</td>
+</tr>
+<tr>
+<td>"HUB>PC"</td>
+<td>"LCSR"</td>
+<td>3'b001</td>
+<td>Don't care</td>
+<td><i>packetLen</i></td>
+<td><strong>FW frame</strong></td>
+<td>CRC32</td>
+</tr>
+</tbody>
+</table>
+
+The **Data** part is the same as the FireWire response sent from QLA to Brigde.
 
 
 
-
-
-### Reference
-* TODO: put any reference here 
+### Reference 
+* FireWire [Broadcast frame format](https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Broadcast-Firmware)
 
 ### Revision Log
 
