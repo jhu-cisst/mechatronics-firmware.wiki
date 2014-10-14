@@ -6,25 +6,58 @@ NOTE:
   * I wrote this very quickly, please add whatever you think is appropriate in this wiki page. Thanks. 
 
 ## Meta 
-TODO: 
-  * Where is your repository
-  * Qian: it seems like you have multiple repositories, please list them here and explain what they are 
+Firmware repositories
+ * Ethernet to FireWire bridge: https://github.com/qian256/Ethernet/tree/master/HUB
+ * FPGA_QLA in Eth1394: https://github.com/jhu-cisst/mechatronics-firmware/tree/master/FPGA1394_QLA
 
 ## Design 
-TODO: Maybe it's a good idea giving a big picture here? 
+System architecture:
+![System architecture](assets/eth1394.png)
+Compared with FireWire-only design, a bridge node with two fieldbus interfaces is added.
 
 ## Driver: 
-Micrel KSZ8851 driver block
- * please document this as detailed as possible (I know this is a pain in the neck to write the driver)
+Micrel KSZ8851 driver
+ * [RegIO.v](https://github.com/qian256/Ethernet/blob/master/HUB/RegIO.v) provides basic "API" for reading & writing of KSZ8851 registers.
+ * [Initialization.v](https://github.com/qian256/Ethernet/blob/master/HUB/Initialization.v) is called upon reset request, loading configurations into the registers.
+ * [Reception.v](https://github.com/qian256/Ethernet/blob/master/HUB/Reception.v) reads the frames buffered in RXQ.
+ * [Transmission.v](https://github.com/qian256/Ethernet/blob/master/HUB/Transmission.v) writes the frames into TXQ.
+ * In the top module [HUB.v](https://github.com/qian256/Ethernet/blob/master/HUB/Hub.v), several MUXes are used according to the type of operation.
+
+The completion of each task is indicated by a specific trigger, which will drive the finite state machine(FSM) in top module.
 
 ## FireWire: 
-Qian: If you have changed the firewire verilog file, please explain here. Thanks. 
+The [FireWire.v](https://github.com/qian256/Ethernet/blob/master/HUB/FireWire.v) module in the bridge firmware is different from that of QLA boards. It has to accomplish several tasks:
+ * transmit PC request
+ * transmit broadcast read(BC) request
+ * receive ACK for PC request
+ * receive ACK for BC request
+ * receive response for PC request
+ * receive response for BC request
+
+The completion of each task is indicated by a specific trigger, which will drive the finite state machine(FSM) in top module.
+
+In QLA board, the FireWire module reacts to the particular frame received. However, in bridge, the FireWire module is called to perform a given task (according to the FSM). We can do this because the bridge acts as a "commander" for other nodes on the FireWire bus.
 
 ## Data processing? 
-Qian: In between Ethernet and Firewire, do you do any processing e.g. filtering data e.t.c? 
+Invalid Ethernet frames from PC are filtered out in the [Reception.v](https://github.com/qian256/Ethernet/blob/master/HUB/Reception.v) module. The criteria used here is the Ethernet header.
+
+Valid Ethernet header looks like this:
+ * Normal frames
+| Destination MAC | Source MAC                | Ethertype  |
+|-----------------|---------------------------|------------|
+| 6 bytes         | 4 bytes | 2 bytes         | 2 bytes    |
+| "PC>HUB"        | "LCSR"  | FW frame length | Don's care |
+
+ * num_of_node synchronization frame
+| Destination MAC | Source MAC                                 | Ethertype  |
+|-----------------|--------------------------------------------|------------|
+| 6 bytes         | 4 bytes | 4 bits 	  | 1 bit | 11 bits    | 2 bytes    |
+| "PC>HUB"        | "LCSR"  | num_of_node | 1     | Don's care | Don's care |
+
 
 ## Revision Log
 
 | Date       | Author     | Comment          |
 |------------|------------|------------------|
 | 2014-10-11 | Zihan Chen | Outline          |
+| 2014-10-14 | Long Qian  | More details     |
