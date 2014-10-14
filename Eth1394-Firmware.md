@@ -7,12 +7,13 @@ NOTE:
 
 ## Meta 
 Firmware repositories
- * Ethernet to FireWire bridge: https://github.com/qian256/Ethernet/tree/master/HUB
- * FPGA_QLA in Eth1394: https://github.com/jhu-cisst/mechatronics-firmware/tree/master/FPGA1394_QLA
+ * Ethernet to FireWire bridge: [repo](https://github.com/qian256/Ethernet/tree/master/HUB)
+ * FPGA_QLA in Eth1394: [repo](https://github.com/jhu-cisst/mechatronics-firmware/tree/master/FPGA1394_QLA)
 
 ## Design 
 System architecture:
-![System architecture](assets/eth1394.png)
+![System architecture](assets/eth1394.PNG)
+
 Compared with FireWire-only design, a bridge node with two fieldbus interfaces is added.
 
 ## Driver: 
@@ -43,12 +44,14 @@ Invalid Ethernet frames from PC are filtered out in the [Reception.v](https://gi
 
 Valid Ethernet header looks like this:
  * Normal frames
+ 
 | Destination MAC | Source MAC                | Ethertype  |
 |-----------------|---------------------------|------------|
 | 6 bytes         | 4 bytes | 2 bytes         | 2 bytes    |
 | "PC>HUB"        | "LCSR"  | FW frame length | Don's care |
 
  * num_of_node synchronization frame
+ 
 | Destination MAC | Source MAC                                 | Ethertype  |
 |-----------------|--------------------------------------------|------------|
 | 6 bytes         | 4 bytes | 4 bits 	  | 1 bit | 11 bits    | 2 bytes    |
