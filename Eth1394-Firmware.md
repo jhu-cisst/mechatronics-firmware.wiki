@@ -44,18 +44,61 @@ Invalid Ethernet frames from PC are filtered out in the [Reception.v](https://gi
 
 Valid Ethernet header looks like this:
  * Normal frames
+
+<table>
+<thead>
+<tr>
+<th>Destination MAC</th>
+<th colspan="2">Source MAC</th>
+<th>Ethertype</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 bytes</td>
+<td>4 bytes</td>
+<td>2 bytes</td>
+<td>2 bytes</td>
+</tr>
+<tr>
+<td>"PC>HUB"</td>
+<td>"LCSR"</td>
+<td>FW frame length</td>
+<td>Don's care</td>
+</tr>
+</tbody>
+</table>
  
-| Destination MAC | Source MAC                | Ethertype  |
-|-----------------|---------------------------|------------|
-| 6 bytes         | 4 bytes | 2 bytes         | 2 bytes    |
-| "PC>HUB"        | "LCSR"  | FW frame length | Don's care |
 
  * num_of_node synchronization frame
  
-| Destination MAC | Source MAC                                 | Ethertype  |
-|-----------------|--------------------------------------------|------------|
-| 6 bytes         | 4 bytes | 4 bits 	  | 1 bit | 11 bits    | 2 bytes    |
-| "PC>HUB"        | "LCSR"  | num_of_node | 1     | Don's care | Don's care |
+<table>
+<thead>
+<tr>
+<th>Destination MAC</th>
+<th colspan="4">Source MAC</th>
+<th>Ethertype</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 bytes</td>
+<td>4 bytes</td>
+<td>4 bits</td>
+<td>1 bit</td>
+<td>11 bits</td>
+<td>2 bytes</td>
+</tr>
+<tr>
+<td>"PC>HUB"</td>
+<td>"LCSR"</td>
+<td>num_of_node</td>
+<td>1</td>
+<td>Don's care</td>
+<td>Don's care</td>
+</tr>
+</tbody>
+</table>
 
 
 ## Revision Log
