@@ -26,7 +26,7 @@ Micrel KSZ8851 driver
 
 The completion of each task is indicated by a specific **trigger**, which will drive the finite state machine (**FSM**) in top module.
 
-## FireWire: 
+## FireWire 
 The [FireWire.v](https://github.com/qian256/Ethernet/blob/master/HUB/FireWire.v) module in the bridge firmware is different from that of QLA boards.
 
 It has to accomplish several tasks:
@@ -41,7 +41,7 @@ The completion of each task is indicated by a specific **trigger**, which will d
 
 In QLA board, the FireWire module reacts to the particular frame received. However, in bridge, the FireWire module is called to perform a **given** task (according to the FSM). We can do this because the bridge acts as a "**commander**" for other nodes on the FireWire bus.
 
-## Data processing? 
+## Data processing 
 Invalid Ethernet frames from PC are filtered out in the [Reception.v](https://github.com/qian256/Ethernet/blob/master/HUB/Reception.v) module. The criteria used here is the **Ethernet header**.
 
 Valid Ethernet header looks like this:
@@ -101,6 +101,8 @@ Valid Ethernet header looks like this:
 </tr>
 </tbody>
 </table>
+
+The sanity check for frames transmitted to PC is done in software.
 
 
 ## Revision Log
