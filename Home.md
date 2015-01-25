@@ -36,8 +36,8 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
    * http://tinyurl.com/nbqhuna
 
 ### Tags 
-Because this project is ported form SVN, Rev 1 to 3 are tagged following svn convention.  
-Starting from Rev 4, we will use git way to tag releases, which is to create tag for each release. 
+Tags have been created using ```git tag``` tool. The __FPGA\_QLA__ tag is a copy of svn tags folder. Tags start directly with **Rev** are for __FPGA\_QLA__ project.
+
 
 ### git svn notes
 
