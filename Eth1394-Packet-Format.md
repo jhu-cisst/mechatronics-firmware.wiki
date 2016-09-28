@@ -1,5 +1,5 @@
 ### About 
-This page documents, data format used in Ethernet to FireWire project. 
+This page documents the data format used in Ethernet to FireWire project. This was originally developed for a dedicated Ethernet-to-Firewire bridge board, but is now being revised so that any FPGA board can act both as a controller board and as a bridge.
 
 Terminology: 
 * **PC**: control computer 
@@ -8,7 +8,7 @@ Terminology:
 * **BC**: Broadcast transfer
 
 ### Basic
-Since Ethernet communication is point-to-point, **raw Ethernet** is used to simplify data processing, and minimize overhead.
+Since Ethernet communication is point-to-point, **raw Ethernet** is used to simplify data processing, and minimize overhead. See below for information about a UDP iplementation.
 
 The basic raw Ethernet frame looks like this:
 
@@ -16,7 +16,7 @@ The basic raw Ethernet frame looks like this:
 |----------|------------|-----------|----------|----------|
 | 6 bytes  | 6 bytes    | 2 bytes   | Variable | 4 bytes  |
 
-### Format
+### Format (This section is obsolete)
 #### PC to Bridge
 Two kinds of frames travel from PC to Bridge: **Normal frames**, **<i>num_of_node</i> synchronization frame**.
 
@@ -190,7 +190,11 @@ After receiving response for the quadlet read command, the Bridge constructs an 
 
 The **Data** part is the same as the FireWire response sent from QLA to Brigde.
 
+### UDP Implementation
 
+A UDP implementation requires a UDP packet, inside an IP packet, which is inside the raw Ethernet frame. In this case, the EtherType is set to 0x0800 for IPv4.
+
+Rather than supporting DHCP, BOOTP, or the (obsolete) IARP, we plan to hard-code the IP addresses, using the rotary switch to define the least-significant bits. We may still need ARP so that the host can find the mapping between an IP address and the corresponding MAC address.
 
 ### Reference 
 * FireWire [Broadcast frame format](https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Broadcast-Firmware)
@@ -201,3 +205,4 @@ The **Data** part is the same as the FireWire response sent from QLA to Brigde.
 |------------|------------|------------------|
 | 2014-10-11 | Zihan Chen | Outline          |
 | 2014-10-14 | Long Qian  | More details     |
+| 2016-09-28 | Peter Kazanzides | Added some UDP info |
