@@ -1,3 +1,10 @@
+### [Rev 5.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5)
+ * There are now two versions of firmware:  FPGA1394-QLA (for FPGA V1.X) and FPGA1394Eth-QLA (for FPGA V2.X, with Ethernet connector). The FPGA pin assignments are different so the firmware is not interchangeable.
+ * Added register for Ethernet IO and Status; most significant bit is '1' if Ethernet firmware is present; '0' otherwise.
+ * Reversed order of digital outputs to match schematics.
+ * Auto-detect whether digital output is Open Drain (MOSFET) or bi-directional transceiver.
+ * Added support for PWM and single-shot behaviors on digital outputs.
+
 ### [Rev 4.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev4)
  * Improved estimation of velocity from encoder feedback 
  * Added support for broadcast communication between PC and FPGA boards 
