@@ -44,9 +44,11 @@ https://github.com/lerwys/Installation_instructions/blob/master/FPGA_TOOLS_log
  * Using ChipScope
     * http://www-inst.eecs.berkeley.edu/~cs150/sp13/resources/ChipScope.pdf
  * NOTE: Both of them are good. 
+ * Tutorial from Xilinx
+    * http://www.xilinx.com/products/software/chipscope/chipscope_ila_tut.pdf
 
 
 ## Project 
-All the debugging code is `chipscope` branch. IP cores generated using `coregen` is under directory `ipcore_dir`, which includes verilog synthesis wrapper for ICON and ILAs. Sample code that shows how to instantiate and connect these cores are `FireWire.v` under `Verilog` folder.  
-
-**Sample**: [FireWire.v in chipscope branch](https://github.com/jhu-cisst/mechatronics-firmware/blob/chipscope/FPGA1394_QLA/Verilog/FireWire.v)
+* Chipscope project files can be found in `Chipscope` folder. 
+* IP cores generated using `coregen` is under directory `ipcore_dir`, which includes verilog synthesis wrapper for ICON and ILAs. 
+* Example code that shows how to instantiate and connect these cores can be found in [QLA25AA128.v](https://github.com/jhu-cisst/mechatronics-firmware/blob/master/FPGA1394_QLA/Verilog/QLA25AA128.v) under `Verilog` folder.  
