@@ -6,23 +6,24 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
-  * Download the current firmware version from [tag:Rev4](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev4). Note that you only need the file [FPGA1394-QLA.mcs](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev4/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs).
+  * Download the current firmware version from [tag:Rev5](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5). Note that you only need the file [FPGA1394-QLA.mcs](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [FPGA1394Eth-QLA.mcs](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
 
 To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
 ```sh
   ./pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
-where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (default is `FPGA1394-QLA.mcs`), and `P` is the IEEE-1394 (Firewire) port number (default is 0).
+where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected), and `P` is the port number (default is FireWire port 0) or port name (e.g., fw0 or eth0).
 
-Detailed Step: 
+Detailed Steps: 
 ```sh
-# download firmware Rev4 (03-18-2014), please download the current revision 
+# download firmware Rev5 (04-27-2016), please download the current revision 
 cd ~/Downloads  
-wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev4/Generated/FPGA1394-QLA.mcs
+wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394-QLA.mcs
+wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394Eth-QLA.mcs
 
-# program firmware
-cd ~/dev/cisst/build/saw/bin    # cd to pgm1394 path 
-./pgm1394 0 ~/Downloads/FPGA1394-QLA.mcs
+# program firmware (for board 0)
+cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path 
+./pgm1394 0
 
 # 1 - press 1 to program firmware
 # 2 - press 2 to verify firmware
@@ -30,7 +31,7 @@ cd ~/dev/cisst/build/saw/bin    # cd to pgm1394 path
 # 4 - use qladisp to verify firmware version
 ```
 
-**NOTE:** Step 3 is important, if you do not power-cycle the board, you will still read old firmware version in _qladisp_.
+**NOTE:** Step 3 is important; if you do not power-cycle the board, you will still read the old firmware version in _qladisp_.
 
 ## Programming Setup 
 
@@ -47,7 +48,7 @@ The boards can always be programmed via the JTAG interface, which requires the f
  ```
 
 ### About Xilinx ISE project 
-If you are familiar with ISE and FPGA you can skip this chapter, otherwise the following info would be useful to you. 
+If you are familiar with ISE and FPGA you can skip this section, otherwise the following info would be useful to you. 
 
 #### File structure 
  * FPGA1394_QLA
@@ -56,7 +57,8 @@ If you are familiar with ISE and FPGA you can skip this chapter, otherwise the f
      * xxx.v: verilog format source code
      * XC6S45.ucf: User Constraint File (see next section for details)
    * FPGA1394-QLA.ipf: iMPACT Programming File
-   * FPGA1394-QLA.xise: ISE project file
+   * FPGA1394-QLA.xise: ISE project file (Rev 1.x boards)
+   * FPGA1394Eth-QLA.xise: ISE project file (Rev 2.x boards)
 
 #### File type
  * .xise file
