@@ -23,7 +23,7 @@ See http://jhu-cisst.github.io/mechatronics/ for board details.
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
-* [FPGA firmware release note](wiki/FPGA-Firmware-Release-Notes)
+* [FPGA firmware release notes](wiki/FPGA-Firmware-Release-Notes)
 
 #### Ethernet-to-FireWire (Experimental)
 * [Eth1394 Firmware](wiki/Eth1394-Firmware)
