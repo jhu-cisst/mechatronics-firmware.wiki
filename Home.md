@@ -1,19 +1,21 @@
 ## About
-This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http://jhu-cisst.github.io/mechatronics/ for details. The FPGA_QLA project includes firmware written in Verilog. 
+This is the firmware, written in Verilog, for the Spartan 6 FPGA on the FPGA1394 board. It can be compiled with the Xilinx ISE software. Note that the latest Xilinx software, Vivado Design Suite, does not support the Spartan 6.
+
+See http://jhu-cisst.github.io/mechatronics/ for board details.
 
 ## List of branches
 * **master**: master branch
-* **diagnostic**: **OBSOLETE** diagnostic firmware, the DAC output is controlled by rotary switch  
+* **diagnostic**: **OBSOLETE**; diagnostic firmware, where the DAC output is controlled by the rotary switch  
 
 ## Files 
-* **Generated**: generated .mcs file for program 
+* **Generated**: generated .mcs file for programming
 * **Simulation**: test bed file + old .do file
-* **Veriog**: verilog for all modules 
+* **Verilog**: verilog for all modules 
 * **Chipscope**: chipscope project for debug purpose
    * some data bus and names 
 * **ipcore_dir**: generated ip cores 
-* **FPGA1394_QLA.ipf**: download file 
-* **FPGA1394_QLA.xise**: project file 
+* **FPGA1394_QLA.ipf**: download file (Xilinx iMPACT) 
+* **FPGA1394_QLA.xise**: project file  (Xilinx ISE)
 
 
 ## Documentation
@@ -32,23 +34,3 @@ This is a git clone of https://trac.lcsr.jhu.edu/mechatronics firmware. See http
 ## Reference
 * List of xilinx file suffixes: 
    * http://tinyurl.com/nbqhuna
-
-### Tags 
-Tags have been created using ```git tag``` tool. The __FPGA\_QLA__ tag is a copy of svn tags folder. Tags start directly with **Rev** are for __FPGA\_QLA__ project.
-
-
-### git svn notes
-
-Check [here](https://github.com/jhu-cisst/cisst/wiki/Getting-started-git) for how to use git: 
-
-If you want to commit back to svn repository, please add the following section to your .git/config file.  
-NOTE: please replace authorsfile path to match your authors path 
- 
-```git
-[svn-remote "svn"]
-    url = https://svn.lcsr.jhu.edu/mechatronics     
-    fetch = trunk/Firmware:refs/remotes/trunk 
-[svn]
-    authorsfile = /home/zihan/dev/mechatronics/firmware/authors.txt
-
-```
