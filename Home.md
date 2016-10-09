@@ -3,6 +3,14 @@ This is the firmware, written in Verilog, for the Spartan 6 FPGA on the FPGA1394
 
 See http://jhu-cisst.github.io/mechatronics/ for board details.
 
+This wiki is also a git repository and can be cloned as follows:
+
+```
+git clone https://github.com/jhu-cisst/mechatronics-firmware.wiki.git
+```
+
+This is the easiest way to add images, which are stored in the _assets_ directory. Note that the source files (e.g., Powerpoint) for some images are included.
+
 ## List of branches
 * **master**: master branch
 * **diagnostic**: **OBSOLETE**; diagnostic firmware, where the DAC output is controlled by the rotary switch  
