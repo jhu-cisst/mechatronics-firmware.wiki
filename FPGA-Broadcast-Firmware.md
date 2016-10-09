@@ -1,18 +1,16 @@
 ## About
-A special version firmware supports using asynchronous broadcast to reduce general I/O time. At JHU, we are able to run a four arm da Vinci system at 6 kHz. 
+Starting with Rev 4, the firmware supports using asynchronous broadcast to reduce general I/O time. At JHU, this enables us to run a four arm da Vinci system at 6 kHz.
 
-## How to Install
-* Upgrade firmware to Rev. 4 
-  * Download firmware from 
-  * Download Amp1394 from mechatronics-software
-  * Download firmware to FPGA boards 
-* Software 
-  * Update Amp1394 library 
-  * The broadcast mode will be turned on by default, assuming all boards have been upgraded to Rev. 4 firmware 
-  * To disable broadcast mode, use _FirewirePort.SetUsebroadcast(false)_ 
+There are three supported protocols:
+
+* PROTOCOL_SEQ_RW: sequential (individual) read and write to each board
+* PROTOCOL_SEQ_R_BC_W: sequential read from each board, broadcast write to all boards
+* PROTOCOL_BC_QRW: broadcast query, read, and write to/from all boards
+
+The Amp1394 software will use PROTOCOL_SEQ_RW if any connected FPGA board has firmware Rev 3 or below. It will use PROTOCOL_SEQ_R_BC_W (broadcast writes) if all connected FPGA boards have firmware Rev 4 or higher. With firmware Rev 4 or higher, it is also possible to use PROTOCOL_BC_QRW, where the PC sends a "query" broadcast message which causes all FPGA boards to send their feedback information; this feedback is cached on all FPGA boards, so the PC can then read all feedback from a single board (this board is called the Hub). This protocol is not the default due to some reported hardware issues described below, but can be enabled via software.
 
 **NOTE**  
-Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have implementation issues and may drop packets, e.g. Richo R5C832 card used on Lenovo T530. If you met issues like packet dropping, please try uncomment code block in FirewirePort::ReadAllBoardsBroadcast(void) to use this firmware. Note, if you have this issue, very likely you can not verify firmware using _pgm1394_. 
+Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have implementation issues and may drop packets, e.g. Ricoh R5C832 card used on Lenovo T530. If you meet issues like packet dropping, please try uncomment code block in FirewirePort::ReadAllBoardsBroadcast(void) to use this firmware. Note, if you have this issue, very likely you cannot verify the firmware using _pgm1394_. 
 
 
 ## Broadcast Protocol 
