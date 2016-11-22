@@ -55,4 +55,4 @@ ise
 
 ## Contact
 Zihan Chen  
-zihan.chen@jhu.edu
+zihan.chen at jhu.edu
