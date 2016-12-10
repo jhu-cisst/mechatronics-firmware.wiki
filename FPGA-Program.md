@@ -20,7 +20,7 @@ Detailed Steps:
 cd ~/Downloads 
  
 wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
-wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394Eth-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs
 
 # program firmware (for board 0)
 
