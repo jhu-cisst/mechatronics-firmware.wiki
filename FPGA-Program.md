@@ -17,12 +17,15 @@ where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name o
 Detailed Steps: 
 ```sh
 # download firmware Rev5 (04-27-2016), please download the current revision 
-cd ~/Downloads  
-wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394-QLA.mcs
-wget https://raw2.github.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394Eth-QLA.mcs
+cd ~/Downloads 
+ 
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/FPGA1394_QLA/Rev5/Generated/FPGA1394Eth-QLA.mcs
 
 # program firmware (for board 0)
-cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path 
+
+# for users not using ROS catkin tools, for others, source your devel.bash and pgm1394 will be in your path
+cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
 ./pgm1394 0
 
 # 1 - press 1 to program firmware
