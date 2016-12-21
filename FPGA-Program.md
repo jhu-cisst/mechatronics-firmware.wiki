@@ -24,8 +24,11 @@ wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA
 
 # program firmware (for board 0)
 
-# for users not using ROS catkin tools, for others, source your devel.bash and pgm1394 will be in your path
+# for users not using ROS catkin tools
+# for ROS users, source your devel/setup.bash and pgm1394 will be in your path
 cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
+
+# Do not specify the MCS file!  pgm1394 will automatically detect which one to use
 ./pgm1394 0
 
 # 1 - press 1 to program firmware
