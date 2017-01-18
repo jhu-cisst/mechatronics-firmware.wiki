@@ -2,4 +2,4 @@ Put a picture here
 
 ***
 
-![FPGA Module Diagram](assets/FPGAModuleDiagram.png)
+![FPGA Module Diagram](assets/FPGAModuleDiagram.jpg)
