@@ -27,11 +27,16 @@ This is the easiest way to add images, which are stored in the _assets_ director
 
 
 ## Documentation
+#### How-to and Release Note
 * [How to install Xilinx ISE on Linux](wiki/Install-Xilinx-ISE)
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [FPGA firmware release notes](wiki/FPGA-Firmware-Release-Notes)
+
+#### Firmware Doc
+* [Timing Diagrams](wiki/Timing-Diagrams)
+* [FPGA Module Block Diagram](wiki/FPGA-Module-Diagram)
 
 #### Ethernet-to-FireWire (Experimental)
 * [Eth1394 Firmware](wiki/Eth1394-Firmware)
