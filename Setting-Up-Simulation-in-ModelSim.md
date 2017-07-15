@@ -1,4 +1,4 @@
-###Compile Xilinx Libraries###
+### Compile Xilinx Libraries
 [Xilinx documentation](https://www.xilinx.com/support/documentation/sw_manuals/xilinx11/pp_p_process_compile_hdl_simulation_libraries.htm)
 
 1. In ISE, click on xc6slx45-3fgg484 under Design panel, Hierarchy.
@@ -16,7 +16,7 @@
 13. Set language to Verilog.
 14. Right-click on Compile HDL Simulation Libraries and Implement Top Module.
 
-###Set up ModelSim###
+### Set up ModelSim
 
 1. From File dropdown menu, change directory to where the Simulation folder should go.
 2. Create a new project. (ex. FPGA1394_QLA_Simulation)
