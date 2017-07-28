@@ -1,3 +1,10 @@
+### [Rev 6.0](not yet released)
+ * Improved Ethernet support (for FPGA V2.X)
+ * Improved efficiency of FireWire broadcast protocol by skipping boards that are on the bus, but not used by the current configuration.
+ * Improved timeliness of velocity estimation by measuring time between all encoder edges (e.g., A-up to A-up, A-down to A-down, B-up to B-up, B-down to B-down). Also, improved detection of deceleration by returning running counter for next expected edge if it exceeds most recent latched measurement.
+ * Improved PWM and single-shot behaviors on digital outputs
+ * Added bit to status register to indicate motor voltage fault, MV-FLT (QLA Rev 1.4+)
+
 ### [Rev 5.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5)
  * There are now two versions of firmware:  FPGA1394-QLA (for FPGA V1.X) and FPGA1394Eth-QLA (for FPGA V2.X, with Ethernet connector). The FPGA pin assignments are different so the firmware is not interchangeable.
  * Added register for Ethernet IO and Status; most significant bit is '1' if Ethernet firmware is present; '0' otherwise.
