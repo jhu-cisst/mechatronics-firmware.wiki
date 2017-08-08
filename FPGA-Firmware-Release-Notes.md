@@ -1,8 +1,8 @@
 ### [Rev 6.0](not yet released)
  * Improved Ethernet support (for FPGA V2.X)
  * Improved efficiency of FireWire broadcast protocol by skipping boards that are on the bus, but not used by the current configuration.
- * Improved timeliness of velocity estimation by measuring time between all encoder edges (e.g., A-up to A-up, A-down to A-down, B-up to B-up, B-down to B-down). Also, improved detection of deceleration by returning running counter for next expected edge if it exceeds most recent latched measurement.
- * Improved PWM and single-shot behaviors on digital outputs
+ * Improved timeliness of velocity estimation by measuring time between all encoder edges (e.g., A-up to A-up, A-down to A-down, B-up to B-up, B-down to B-down). Improved detection of deceleration by returning running counter for next expected edge if it exceeds most recent latched measurement. Increased time measurement clock from 768 kHz to 3.072 MHz for better measurement resolution and range from 16 bits to 22 bits.
+ * Corrected PWM and single-shot behaviors on digital outputs for QLA Rev 1.4+
  * Added bit to status register to indicate motor voltage fault, MV-FLT (QLA Rev 1.4+)
 
 ### [Rev 5.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5)
