@@ -4,6 +4,7 @@
  * Improved timeliness of velocity estimation by measuring time between all encoder edges (e.g., A-up to A-up, A-down to A-down, B-up to B-up, B-down to B-down). Improved detection of deceleration by returning running counter for next expected edge if it exceeds most recent latched measurement. Increased time measurement clock from 768 kHz to 3.072 MHz for better measurement resolution and range from 16 bits to 22 bits.
  * Corrected PWM and single-shot behaviors on digital outputs for QLA Rev 1.4+
  * Added bit to status register to indicate motor voltage fault, MV-FLT (QLA Rev 1.4+)
+ * Clear Watchdog Timeout (bit 23) and Feedback Current Check (bits 7-4) when enabling board power or amplifier power. In prior versions of the firmware, these bits were cleared by any write command and thus could easily be missed.
 
 ### [Rev 5.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5)
  * There are now two versions of firmware:  FPGA1394-QLA (for FPGA V1.X) and FPGA1394Eth-QLA (for FPGA V2.X, with Ethernet connector). The FPGA pin assignments are different so the firmware is not interchangeable.
