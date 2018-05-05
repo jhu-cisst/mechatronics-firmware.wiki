@@ -6,7 +6,7 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
-  * Download the current firmware version from [tag:Rev5](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5). Note that you only need the file [FPGA1394-QLA.mcs](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [FPGA1394Eth-QLA.mcs](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
+  * Download the current firmware version from [tag:Rev5](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5). Note that you only need the file [`FPGA1394-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394Eth-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
 
 To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
 ```sh
