@@ -6,7 +6,7 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
-  * Download the current firmware version from [tag:Rev5](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev5). Note that you only need the file [`FPGA1394-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394Eth-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
+  * Download the current firmware version from [tag:Rev6](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev6). Note that you only need the file [`FPGA1394-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev6/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394Eth-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev6/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
 
 To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
 ```sh
@@ -14,30 +14,34 @@ To do this, compile the `pgm1394` program in `Software/programmer` and run it as
 ```
 where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected), and `P` is the port number (default is FireWire port 0) or port name (e.g., fw0 or eth0).
 
+Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see 2 firewire nodes (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only once both FPGA boards have been upgraded.
+
 Detailed Steps: 
 ```sh
-# download firmware Rev5 (04-27-2016), please download the current revision 
+# download firmware Rev6 (05-09-2018), please download the current revision 
 cd ~/Downloads 
  
-wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
-wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev5/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev6/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev6/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs
 
 # program firmware (for board 0)
 
-# for users not using ROS catkin tools
+# NOTE: for users NOT using ROS catkin tools
 # for ROS users, source your devel/setup.bash and pgm1394 will be in your path
 cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
 
 # Do not specify the MCS file!  pgm1394 will automatically detect which one to use
+# The 0 should be replaced by the board ID you plan to upgrade
 ./pgm1394 0
 
 # 1 - press 1 to program firmware
 # 2 - press 2 to verify firmware
-# 3 - power-cycle the board 
-# 4 - use qladisp to verify firmware version
 ```
 
-**NOTE:** Step 3 is important; if you do not power-cycle the board, you will still read the old firmware version in _qladisp_.
+If this is the first board, start the `pgm1394` with the second board ID.  Once you've programmed the second board in the controller, power-cycle the controller.  You can now use `qladisp` to verify firmware version on both boards.
+
+
+**NOTE:** The last step is important; if you do not power-cycle the board, you will still read the old firmware version in `qladisp`.
 
 ## Programming Setup 
 
