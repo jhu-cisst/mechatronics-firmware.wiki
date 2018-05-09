@@ -12,9 +12,11 @@ To do this, compile the `pgm1394` program in `Software/programmer` and run it as
 ```sh
   ./pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
-where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected), and `P` is the port number (default is FireWire port 0) or port name (e.g., fw0 or eth0).
+where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected **Do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `eth0`).
 
-Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see 2 firewire nodes (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only once both FPGA boards have been upgraded.
+Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see the 2 FireWire nodes for the controller (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only once both FPGA boards have been upgraded.
+
+Finally, make sure you're using the latest software to program your boards, the program `pgm1394` will display the version of the library it is built against, it should be at least 1.3.0.
 
 Detailed Steps: 
 ```sh
