@@ -1,4 +1,4 @@
-### [Rev 6.0](not yet released)
+### [Rev 6.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev6)
  * Improved Ethernet support (for FPGA V2.X)
  * Improved efficiency of FireWire broadcast protocol by skipping boards that are on the bus, but not used by the current configuration.
  * Improved timeliness of velocity estimation by measuring time between all encoder edges (e.g., A-up to A-up, A-down to A-down, B-up to B-up, B-down to B-down) and by providing additional data to enable the higher-level software to estimate acceleration from the backward difference of the last two velocities. Increased time measurement clock from 768 kHz to 3.072 MHz for better resolution and increased range from 16 bits to 22 bits (for time between encoder edges of same type).
