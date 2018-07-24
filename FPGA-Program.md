@@ -1,6 +1,6 @@
 # How to program the FPGA controller board 
 
-## Updating the Firmware 
+## Updating the Firmware (end users)
 
 If your FPGA board has already been programmed, you can reprogram it via the Firewire interface. This provides the following benefits:
  * No special cable is needed
@@ -45,7 +45,9 @@ If this is the first board, start the `pgm1394` with the second board ID.  Once 
 
 **NOTE:** The last step is important; if you do not power-cycle the board, you will still read the old firmware version in `qladisp`.
 
-## Programming Setup 
+## Programming Setup (programmers only)
+
+**Everything below is for the FPGA programmers, if you're an end user you can skip this altogether.**
 
 The boards can always be programmed via the JTAG interface, which requires the following hardware and software:
 
