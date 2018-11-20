@@ -45,6 +45,8 @@ If this is the first board, start the `pgm1394` with the second board ID.  Once 
 
 **NOTE:** The last step is important; if you do not power-cycle the board, you will still read the old firmware version in `qladisp`.
 
+**NOTE:** If the board id is reported incorrectly after programming, it means that you somehow programmed the wrong firmware image (i.e., programmed V1.x firmware on a V2.x board or V2.x firmware on a V1.x board). The V1.x and V2.x boards have different bit orderings for the board-id switch; the easiest solution is to set the switch to 0 (which is 0 regardless of the bit order) and then program the correct firmware version.
+
 ## Programming Setup (programmers only)
 
 **Everything below is for the FPGA programmers, if you're an end user you can skip this altogether.**
