@@ -196,6 +196,11 @@ A UDP implementation requires a UDP packet, inside an IP packet, which is inside
 
 Rather than supporting DHCP, BOOTP, or the (obsolete) IARP, we plan to hard-code the IP addresses, using the rotary switch to define the least-significant bits. We may still need ARP so that the host can find the mapping between an IP address and the corresponding MAC address.
 
+Simple approach can use "ARP Stuffing":
+* `arp -s <IP_ADDR> FA-61-0E-13-94-NN`  or `arp -s <HOSTNAME> FA-61-0E-13-94-NN`
+  * The above MAC address uses the CID issued to LCSR, with NN being the board number
+  * Can specify `temp` flag to make entry temporary
+
 ### Reference 
 * FireWire [Broadcast frame format](https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Broadcast-Firmware)
 
