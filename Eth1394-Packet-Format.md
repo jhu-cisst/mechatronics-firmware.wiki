@@ -82,7 +82,7 @@ After receiving response for the quadlet read command, the FPGA constructs an Et
 <tr>
 <td>PC MAC_ADDR</td>
 <td>FA-61-0E-13-94-04</td>
-<td><i>34</i></td>
+<td><i>packetLen</i></td>
 <td><strong>FW frame</strong></td>
 <td>CRC32</td>
 </tr>
