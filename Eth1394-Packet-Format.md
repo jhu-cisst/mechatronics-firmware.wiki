@@ -1,14 +1,13 @@
 ### About 
-This page documents the data format used in Ethernet to FireWire project. This was originally developed for a dedicated Ethernet-to-Firewire bridge board, but is now being revised so that any FPGA board can act both as a controller board and as a bridge.
+This page documents the data format used in the Ethernet to FireWire project. This was originally developed for a dedicated Ethernet-to-Firewire bridge board, but has been revised so that any FPGA board can act both as a controller board and as a bridge.
 
 Terminology: 
 * **PC**: control computer 
 * **Bridge**: Ethernet to FireWire FPGA bridge board
 * **FPGA**: JHU FPGA1394_QLA controller board
-* **BC**: Broadcast transfer
 
 ### Basic
-Since Ethernet communication is point-to-point, **raw Ethernet** is used to simplify data processing, and minimize overhead. See below for information about a UDP iplementation.
+Since Ethernet communication is point-to-point, **raw Ethernet** was first used to simplify data processing, and minimize overhead. See below for information about a UDP implementation.
 
 The basic raw Ethernet frame looks like this:
 
@@ -16,111 +15,19 @@ The basic raw Ethernet frame looks like this:
 |----------|------------|-----------|----------|----------|
 | 6 bytes  | 6 bytes    | 2 bytes   | Variable | 4 bytes  |
 
-### Format (This section is obsolete)
-#### PC to Bridge
-Two kinds of frames travel from PC to Bridge: **Normal frames**, **<i>num_of_node</i> synchronization frame**.
+Each FPGA board has a defined MAC address, which is based on the JHU LCSR Company ID (CID) obtained from the IEEE Registration Authority (issued December 17, 2015), which is FA-61-0E. Because it is a CID, and not an Organizationally Unique Identifier (OUI), it can be used to create locally-managed Ethernet MAC addresses (i.e., it is not globally unique). Since a MAC address is 48 bits, the CID forms the first 24 bits and the following convention is used to generate the last 24 bits:
 
-Specific Ethernet headers are required to pass sanity check.
+FA-61-0E-13-94-NN
 
-Valid Ethernet header looks like this:
- * Normal frames
+where NN is an 8-bit number determined by the rotary switch on the FPGA1394 board (this requires just 4 bits, so the upper 4 are 0).
 
-<table>
-<thead>
-<tr>
-<th>Destination MAC</th>
-<th colspan="2">Source MAC</th>
-<th>Ethertype</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>6 bytes</td>
-<td>4 bytes</td>
-<td>2 bytes</td>
-<td>2 bytes</td>
-</tr>
-<tr>
-<td>"PC>HUB"</td>
-<td>"LCSR"</td>
-<td><i>FW frame length</i></td>
-<td>Don't care</td>
-</tr>
-</tbody>
-</table>
- 
+For a raw Ethernet frame, the **Ethertype** field contains the packet length, which cannot be more than 1500 bytes. Values greater than 1536 have specific meanings, such as 0x0800 (2048) to designate an IP packet.
 
- * num_of_node synchronization frame
- 
-<table>
-<thead>
-<tr>
-<th>Dest MAC</th>
-<th colspan="4">Source MAC</th>
-<th>Ethertype</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>6 bytes</td>
-<td>4 bytes</td>
-<td>4 bits</td>
-<td>1 bit</td>
-<td>11 bits</td>
-<td>2 bytes</td>
-</tr>
-<tr>
-<td>"PC>HUB"</td>
-<td>"LCSR"</td>
-<td><i>num</i></td>
-<td>1</td>
-<td>Don't care</td>
-<td>Don't care</td>
-</tr>
-</tbody>
-</table>
-
-**Data** part should be a valid and complete FireWire frame. After sanity check, the **Data** part (without padding) will be sent out as a whole to the FireWire bus.
-
-#### Bridge to PC
-Two frames travel from Bridge to PC in our design: **response for PC request**, **response for BC request**.
-Specific Ethernet header is also needed to pass sanity check at software side.
-
-<table>
-<thead>
-<tr>
-<th>Dest MAC</th>
-<th colspan="4">Source MAC</th>
-<th>Ethertype</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>6 bytes</td>
-<td>4 bytes</td>
-<td>2 bits</td>
-<td>1 bit</td>
-<td>13 bits</td>
-<td>2 bytes</td>
-</tr>
-<tr>
-<td>"HUB>PC"</td>
-<td>"LCSR"</td>
-<td>2'b00</td>
-<td><i>transType</i></td>
-<td><i>packetLen</i></td>
-<td>Don't care</td>
-</tr>
-</tbody>
-</table>
-
-_transType_ of **PC_RESP** is 1; _transType_ of **BC_RESP** is 0.
-_packetLen_ is the length of **Data** part in byte.
-Checksum for Ethernet is generated automatically.
+The **Data** part should be a valid and complete FireWire frame. After a sanity check, the **Data** part (without padding) will be sent out to the FireWire bus.
 
 #### Example 
 
-For a **quadlet read** command initiated by PC, the **FireWire frame** is first generated on PC according to IEEE1394 specifications, Ethernet header and checksum are created following that.
+For a **quadlet read** command initiated by PC to FPGA board 4, the **FireWire frame** is first generated on the PC according to IEEE1394 specifications; the Ethernet header and checksum are created following that.
 
 The Ethernet frame looks like this:
 
@@ -128,7 +35,7 @@ The Ethernet frame looks like this:
 <thead>
 <tr>
 <th>Dest MAC</th>
-<th colspan="2">Source MAC</th>
+<th>Source MAC</th>
 <th>Ethertype</th>
 <th>Data</th>
 <th>Checksum</th>
@@ -137,50 +44,14 @@ The Ethernet frame looks like this:
 <tbody>
 <tr>
 <td>6 bytes</td>
-<td>4 bytes</td>
-<td>2 bytes</td>
+<td>6 bytes</td>
 <td>2 bytes</td>
 <td>16 bytes</td>
 <td>4 bytes</td>
 </tr>
 <tr>
-<td>"PC>HUB"</td>
-<td>"LCSR"</td>
-<td>16'h0010</td>
-<td>16'h0801</td>
-<td><strong>FW frame</strong></td>
-<td>CRC32</td>
-</tr>
-</tbody>
-</table>
-
-After receiving response for the quadlet read command, the Bridge constructs an Ethernet frame based on the response as this (the length for a quadlet read response is 20 bytes):
-
-<table>
-<thead>
-<tr>
-<th>Dest MAC</th>
-<th colspan="3">Source MAC</th>
-<th>Ethertype</th>
-<th>Data</th>
-<th>Checksum</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>6 bytes</td>
-<td>4 bytes</td>
-<td>3 bits</td>
-<td>13 bits</td>
-<td>2 bytes</td>
-<td>20 bytes</td>
-<td>4 bytes</td>
-</tr>
-<tr>
-<td>"HUB>PC"</td>
-<td>"LCSR"</td>
-<td>3'b001</td>
-<td>Don't care</td>
+<td>FA-61-0E-13-94-04</td>
+<td>PC MAC_ADDR</td>
 <td><i>packetLen</i></td>
 <td><strong>FW frame</strong></td>
 <td>CRC32</td>
@@ -188,7 +59,35 @@ After receiving response for the quadlet read command, the Bridge constructs an 
 </tbody>
 </table>
 
-The **Data** part is the same as the FireWire response sent from QLA to Brigde.
+After receiving response for the quadlet read command, the FPGA constructs an Ethernet frame based on the response:
+
+<table>
+<thead>
+<tr>
+<th>Dest MAC</th>
+<th>Source MAC</th>
+<th>Ethertype</th>
+<th>Data</th>
+<th>Checksum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6 bytes</td>
+<td>6 bytes</td>
+<td>2 bytes</td>
+<td>20 bytes</td>
+<td>4 bytes</td>
+</tr>
+<tr>
+<td>PC MAC_ADDR</td>
+<td>FA-61-0E-13-94-04</td>
+<td><i>34</i></td>
+<td><strong>FW frame</strong></td>
+<td>CRC32</td>
+</tr>
+</tbody>
+</table>
 
 ### UDP Implementation
 
@@ -211,3 +110,4 @@ Simple approach can use "ARP Stuffing":
 | 2014-10-11 | Zihan Chen | Outline          |
 | 2014-10-14 | Long Qian  | More details     |
 | 2016-09-28 | Peter Kazanzides | Added some UDP info |
+| 2019-10-25 | Peter Kazanzides | Updated (now use LCSR CID for MAC address) |
