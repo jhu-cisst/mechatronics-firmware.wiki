@@ -3,6 +3,8 @@ This is the firmware, written in Verilog, for the Spartan 6 FPGA on the FPGA1394
 
 See http://jhu-cisst.github.io/mechatronics/ for board details.
 
+See https://github.com/jhu-cisst/mechatronics-software/wiki for information about the C++ library (Amp1394) that provides the PC interface to the firmware. In particular, see the [Interface Specification (packet formats)](https://github.com/jhu-cisst/mechatronics-software/wiki/InterfaceSpec).
+
 This wiki is also a git repository and can be cloned as follows:
 
 ```
