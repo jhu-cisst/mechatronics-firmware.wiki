@@ -29,7 +29,7 @@ This is the easiest way to add images, which are stored in the _assets_ director
 
 
 ## Documentation
-#### How-to and Release Note
+#### How-to and Release Notes
 * [How to install Xilinx ISE on Linux](wiki/Install-Xilinx-ISE)
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
@@ -41,6 +41,9 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * [FPGA Module Block Diagram](wiki/FPGA-Module-Diagram)
 
 #### Ethernet-to-FireWire (Experimental)
+
+Note: The name Eth1394 should be changed since there exists an earlier [eth1394 protocol](https://ieee1394.wiki.kernel.org/index.php/Eth1394) for IP over FireWire, later superseded by [RFC2734](https://tools.ietf.org/html/rfc2734). We are doing the opposite, which is to send FireWire packets over Ethernet (i.e., within an Ethernet IP frame).
+
 * [Eth1394 Firmware](wiki/Eth1394-Firmware)
 * [Eth1394 Packet Format](wiki/Eth1394-Packet-Format)
 * [Eth1394 Simulink Real-Time](wiki/Eth1394-SimulinkRT)
