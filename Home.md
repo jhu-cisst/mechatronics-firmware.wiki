@@ -42,13 +42,18 @@ This is the easiest way to add images, which are stored in the _assets_ director
 
 #### Ethernet-to-FireWire (Experimental)
 
-Note: The name Eth1394 should be changed since there exists an earlier [eth1394 protocol](https://ieee1394.wiki.kernel.org/index.php/Eth1394) for IP over FireWire, later superseded by [RFC2734](https://tools.ietf.org/html/rfc2734). We are doing the opposite, which is to send FireWire packets over Ethernet (i.e., within an Ethernet IP frame).
+This was previously called `Eth1394`, but that has been dropped to avoid confusion with an earlier [eth1394 protocol](https://ieee1394.wiki.kernel.org/index.php/Eth1394) for IP over FireWire, which was later superseded by [RFC2734](https://tools.ietf.org/html/rfc2734). We are doing the opposite, which is to send FireWire packets over Ethernet (i.e., within an Ethernet IP frame).
 
-* [Eth1394 Firmware](wiki/Eth1394-Firmware)
-* [Eth1394 Packet Format](wiki/Eth1394-Packet-Format)
-* [Eth1394 Simulink Real-Time](wiki/Eth1394-SimulinkRT)
-* [Eth1394 Performance](wiki/Eth1394-Performance)
+Motivations for creating an Ethernet interface include:
+1. Ethernet connectors are more prevalent in modern computers
+2. The FireWire interface relies on `libraw1394`, which is only available on Linux
+3. The Ethernet interface would be compatible with other platforms, such as Simulink Real-Time (previously called Matlab xPC)
+4. Modern real-time Linux kernels (e.g., Xenomai) support a real-time Ethernet driver (RTnet), but not a real-time FireWire driver
+
+Design details:
+* [Ethernet Interface Design](wiki/Ethernet-Interface)
+* [Ethernet Packet Format](wiki/Ethernet-Packet-Format)
 
 ## Reference
-* List of xilinx file suffixes: 
+* List of Xilinx file suffixes: 
    * http://tinyurl.com/nbqhuna
