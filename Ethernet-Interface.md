@@ -23,7 +23,7 @@ The completion of each task is indicated by a specific **trigger**, which will d
 
 The FPGA1394Eth_QLA implementation uses valid MAC addresses; specifically, it uses the PC MAC address for the PC, and the following MAC address for the FPGA: FA:61:0E:13:94:0n, where n is the FPGA board number (0-F).  Note that the MAC address is based on the Company ID (CID) obtained for LCSR from IEEE, which is FA:61:0E.
 
-See [here](wiki/Ethernet-Packet-Format) for details about the Ethernet packets.
+See [[here|Ethernet-Packet-Format]] for details about the Ethernet packets.
 
 ## Publications
 
