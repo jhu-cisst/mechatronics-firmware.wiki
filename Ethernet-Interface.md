@@ -2,6 +2,12 @@
 
 This page documents the design of the Ethernet interface. In a nutshell, complete FireWire packets (including header and checksum) are packaged in either raw Ethernet frames or in UDP packets. Thus, when the FPGA board receives the packet via Ethernet, minimal effort is required to forward that packet to other nodes (if necessary) via the FireWire bus.
 
+## System Setup
+
+The following figure depicts the use of the Ethernet interface between the Control PC and the FPGA nodes on the FireWire bus. In this configuration, **FPGA/QLA 1** would act as the Ethernet/FireWire bridge (it would also act as the "hub" node for broadcast transfers).
+
+![Example system setup](assets/Ethernet-Setup.png)
+
 ## Verilog Source Code
 The Ethernet interface is provided via two files:
  * `KSZ8851.v`: this provides low-level access to the registers of the Micrel KSZ8851.
