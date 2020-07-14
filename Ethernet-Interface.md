@@ -9,9 +9,7 @@ The following figure depicts the use of the Ethernet interface between the Contr
 ![Example system setup](assets/Ethernet-Setup.png)
 
 ## Verilog Source Code
-The Ethernet interface is provided via two files:
- * `KSZ8851.v`: this provides low-level access to the registers of the Micrel KSZ8851.
- * `EthernetIO.v`: this provides the high-level Ethernet interface, which initializes the chip and processes the received packets (e.g., as raw Ethernet or UDP).
+The Ethernet interface is provided in the file `EthernetIO.v`. Previously, the low-level interface to the Micrel KSZ8851 was provided in a separate file (`KSZ8851.v`), but this functionality has been merged into `EthernetIO.v`.
 
 ## FireWire Changes
 
@@ -33,6 +31,6 @@ See [[here|Ethernet-Packet-Format]] for details about the Ethernet packets.
 
 ## Publications
 
-The design of the Ethernet/FireWire bridge is described in the following paper. However, note that one significant change is that this paper describes the use of a dedicated FPGA board to serve as the Ethernet/FireWire bridge, whereas the current design allows any FPGA board in the system to act as the bridge (i.e., the board can also be coupled with a QLA and provide full functionality).
+The design of the Ethernet/FireWire bridge is described in the following paper. However, note that one significant change is that this paper describes the use of a dedicated FPGA board to serve as the Ethernet/FireWire bridge, whereas the current design allows any FPGA board in the system to act as the bridge (i.e., the board can also be coupled with a QLA and provide full functionality). Also, this paper used raw Ethernet frames rather than UDP.
 
 L. Qian, Z. Chen, P. Kazanzides, "An Ethernet to FireWire bridge for real-time control of the da Vinci Research Kit (dVRK)”, _IEEE Conf. on Emerging Technologies and Factory Automation (ETFA)_, Luxembourg, Sept. 2015.
