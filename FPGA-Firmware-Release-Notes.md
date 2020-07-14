@@ -1,5 +1,8 @@
 ### Rev 7.0 (not yet released)
- * Ethernet support (for FPGA V2.X), including UDP and raw Ethernet frames, which get forwarded to/from the local FireWire network. Also implements ARP (for IP address resolution) and ICMP echo (for ping). The Ethernet port should be configured for "link local", which assigns a default address of 169.254.x.x.
+ * Ethernet support (for FPGA V2.X). The Ethernet port should be configured for "link local", which assigns a default address of 169.254.x.x.
+   * Supports UDP and raw Ethernet frames, which get forwarded to/from the local FireWire network.
+   * Implements ARP for IP address resolution
+   * Supports ICMP echo (for ping).
  * Changes to the real-time block read and write formats. As a result, the broadcast read/write protocols require that all (or no) FPGA boards have Firmware Rev 7 (i.e., cannot have mix of Rev 7 and older firmware, unless using the less efficient sequential read/write protocol):
    * Added power/relay control register to real-time block write, so that it does not need to be sent as a separate quadlet write.
    * Increased the number of fields in the real-time block read to improve encoder velocity estimation.
