@@ -1,13 +1,19 @@
 ### About 
-This page documents the data format used in the Ethernet to FireWire project. This was originally developed for a dedicated Ethernet-to-Firewire bridge board, but has been revised so that any FPGA board can act both as a controller board and as a bridge.
+This page documents the Ethernet packet format for communicating with the FPGA/QLA boards. Note that Ethernet is only
+used to interface to the first FPGA board, which then acts as a "bridge" (or "hub") to the other FPGA boards connected
+via FireWire (IEEE-1394). Thus, the basic approach is to place a complete Firewire packet inside an Ethernet packet.
+There are two supported protocols:  Ethernet Raw and Ethernet UDP. In the first case, the Firewire packet is placed
+immediately after the Ethernet frame header. In the second case, The Ethernet frame header is followed by the IPv4
+header, then the UDP header, and finally the Firewire packet.
+
+The UDP protocol is recommended for maximum portability.
 
 Terminology: 
 * **PC**: control computer 
 * **Bridge**: Ethernet to FireWire FPGA bridge board
 * **FPGA**: JHU FPGA1394_QLA controller board
 
-### Basic
-Since Ethernet communication is point-to-point, **raw Ethernet** was first used to simplify data processing, and minimize overhead. See below for information about a UDP implementation.
+### Ethernet Raw
 
 The basic raw Ethernet frame looks like this:
 
@@ -89,16 +95,28 @@ After receiving response for the quadlet read command, the FPGA constructs an Et
 </tbody>
 </table>
 
-### UDP Implementation
+### Ethernet UDP
 
-A UDP implementation requires a UDP packet, inside an IP packet, which is inside the raw Ethernet frame. In this case, the EtherType is set to 0x0800 for IPv4.
+The UDP implementation requires a UDP packet, inside an IP packet, which is inside the raw Ethernet frame. In this case, the EtherType is set to 0x0800 for IPv4.
 
-Rather than supporting DHCP, BOOTP, or the (obsolete) IARP, we plan to hard-code the IP addresses, using the rotary switch to define the least-significant bits. We may still need ARP so that the host can find the mapping between an IP address and the corresponding MAC address.
+The host PC Ethernet should be configured for "link-local", which uses IP addresses 169.254.xxx.xxx. The FPGA boards do not have hard-coded IP addresses; instead the IP address is assigned by sending a broadcast Ethernet packet that contains a broadcast Firewire quadlet write command, which sets the IP address via FPGA register 11. The firmware implements the ARP protocol, so that the PC can follow the usual process of obtaining the MAC address corresponding to the IP address. Currently, the PC software assigns a default IP address of 169.254.0.100 to the FPGA board, but this can be changed in software. All UDP communications occur via Port 1394.
 
-Simple approach can use "ARP Stuffing":
-* `arp -s <IP_ADDR> FA-61-0E-13-94-NN`  or `arp -s <HOSTNAME> FA-61-0E-13-94-NN`
-  * The above MAC address uses the CID issued to LCSR, with NN being the board number
-  * Can specify `temp` flag to make entry temporary
+### Initialization Steps
+
+The Ethernet Raw and Ethernet UDP both follow a similar initialization sequence:
+
+1. Broadcast quadlet write to register 11 to set the IP address (UDP only). 
+2. Broadcast quadlet read from register 4 to obtain the hardware version (should be "QLA1"). Note that a flag is set to prevent this broadcast command from being sent over the Firewire bus (i.e., it is only processed by the FPGA that received it via Ethernet). Currently, this is only done for the UDP implementation, but could also be done for Ethernet Raw.
+3. Broadcast quadlet read from register 0 to obtain the board number (bits 27-24). This message is also not sent over the Firewire bus, so it returns the board number of the "hub" board (Ethernet/Firewire bridge).
+4. Scan for up to 16 nodes on the bus, where the following is done for each node:
+   1. Quadlet read from register 4 to obtain the hardware version ("QLA1").
+   2. Quadlet read from register 7 to obtain the firmware version.
+   3. Quadlet read from register 0 to obtain the board number.
+
+### ICMP Echo
+
+The FPGA boards support the ICMP Echo command (used by "ping"). The maximum ping data size is 1472 bytes
+because we do not fragment packets.
 
 ### Reference 
 * FireWire [Broadcast frame format](https://github.com/jhu-cisst/mechatronics-firmware/wiki/FPGA-Broadcast-Firmware)
@@ -111,3 +129,4 @@ Simple approach can use "ARP Stuffing":
 | 2014-10-14 | Long Qian  | More details     |
 | 2016-09-28 | Peter Kazanzides | Added some UDP info |
 | 2019-10-25 | Peter Kazanzides | Updated (now use LCSR CID for MAC address) |
+| 2020-08-13 | Peter Kazanzides | Added more UDP information |
