@@ -6,6 +6,7 @@
  * Changes to the real-time block read and write formats. As a result, the broadcast read/write protocols require that all (or no) FPGA boards have Firmware Rev 7 (i.e., cannot have mix of Rev 7 and older firmware, unless using the less efficient sequential read/write protocol):
    * Added power/relay control register to real-time block write, so that it does not need to be sent as a separate quadlet write.
    * Increased the number of fields in the real-time block read to improve encoder velocity estimation.
+   * Changed "broadcast read" to read real-time data for active boards only, rather than always reading data for 16 boards.
  * Added support for 1-wire interface to Dallas DS2505. This requires the bidirectional transceivers available in QLA Rev 1.4+. When enabled, the 1-wire interface uses DOUT3 and DIR34, which is the direction control line for DOUT3/DOUT4. This interface can be used to read the instrument name from the DS2505 chip inside da Vinci instruments.
  * Changed Status/Control Register bit 20, which is masked by bit 21, from "software reset" to "reboot". Setting bits 20 and 21 will cause the FPGA to reboot. This is especially useful after programming a new version of firmware.
  * Initialize encoder counter to midrange (0x800000), rather than 0, to avoid possible overflow on startup.
