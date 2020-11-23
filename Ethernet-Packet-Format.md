@@ -2,7 +2,7 @@
 This page documents the Ethernet packet format for communicating with the FPGA/QLA boards. Note that Ethernet is only
 used to interface to the first FPGA board, which then acts as a "bridge" (or "hub") to the other FPGA boards connected
 via FireWire (IEEE-1394). Thus, the basic approach is to place a complete Firewire packet inside an Ethernet packet.
-There are two supported protocols:  Ethernet Raw and Ethernet UDP. In both cases, the PC places a "control" word (**fwctrl**)
+There are two supported protocols:  Ethernet Raw and Ethernet UDP. In both cases, the PC places a "control" word (**FwCtrl**)
 just before the Firewire packet. In the first case, the Firewire packet is placed
 immediately after the Ethernet frame header and control word. In the second case, The Ethernet frame header is followed by the IPv4
 header, then the UDP header, and finally the control word and Firewire packet. Firewire response packets (from FPGA to PC) are similar,
