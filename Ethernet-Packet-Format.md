@@ -2,9 +2,11 @@
 This page documents the Ethernet packet format for communicating with the FPGA/QLA boards. Note that Ethernet is only
 used to interface to the first FPGA board, which then acts as a "bridge" (or "hub") to the other FPGA boards connected
 via FireWire (IEEE-1394). Thus, the basic approach is to place a complete Firewire packet inside an Ethernet packet.
-There are two supported protocols:  Ethernet Raw and Ethernet UDP. In the first case, the Firewire packet is placed
-immediately after the Ethernet frame header. In the second case, The Ethernet frame header is followed by the IPv4
-header, then the UDP header, and finally the Firewire packet.
+There are two supported protocols:  Ethernet Raw and Ethernet UDP. In both cases, the PC places a "control" word (**fwctrl**)
+just before the Firewire packet. In the first case, the Firewire packet is placed
+immediately after the Ethernet frame header and control word. In the second case, The Ethernet frame header is followed by the IPv4
+header, then the UDP header, and finally the control word and Firewire packet. Firewire response packets (from FPGA to PC) are similar,
+except that they do not contain a leading control word, but instead include 4 **Extra** words (8 bytes) following the Firewire packet.
 
 The UDP protocol is recommended for maximum portability.
 
@@ -29,7 +31,7 @@ where NN is an 8-bit number determined by the rotary switch on the FPGA1394 boar
 
 For a raw Ethernet frame, the **Ethertype** field contains the packet length, which cannot be more than 1500 bytes. Values greater than 1536 have specific meanings, such as 0x0800 (2048) to designate an IP packet.
 
-The **Data** part should be a valid and complete FireWire frame. After a sanity check, the **Data** part (without padding) will be sent out to the FireWire bus.
+The **Data** part should be the 16-bit control word, followed by a valid and complete FireWire packet. After a sanity check, the Firewire packet will be sent out to the FireWire bus.
 
 #### Example 
 
@@ -52,14 +54,14 @@ The Ethernet frame looks like this:
 <td>6 bytes</td>
 <td>6 bytes</td>
 <td>2 bytes</td>
-<td>16 bytes</td>
+<td>18 bytes</td>
 <td>4 bytes</td>
 </tr>
 <tr>
 <td>FA-61-0E-13-94-04</td>
 <td>PC MAC_ADDR</td>
 <td><i>packetLen</i></td>
-<td><strong>FW frame</strong></td>
+<td><strong>FwCtrl (2), FW frame (16)</strong></td>
 <td>CRC32</td>
 </tr>
 </tbody>
@@ -82,14 +84,14 @@ After receiving response for the quadlet read command, the FPGA constructs an Et
 <td>6 bytes</td>
 <td>6 bytes</td>
 <td>2 bytes</td>
-<td>20 bytes</td>
+<td>28 bytes</td>
 <td>4 bytes</td>
 </tr>
 <tr>
 <td>PC MAC_ADDR</td>
 <td>FA-61-0E-13-94-04</td>
 <td><i>packetLen</i></td>
-<td><strong>FW frame</strong></td>
+<td><strong>FW frame (20), Extra (8) </strong></td>
 <td>CRC32</td>
 </tr>
 </tbody>
@@ -106,9 +108,10 @@ The host PC Ethernet should be configured for "link-local", which uses IP addres
 The Ethernet Raw and Ethernet UDP both follow a similar initialization sequence:
 
 1. Broadcast quadlet write to register 11 to set the IP address (UDP only). 
-2. Broadcast quadlet read from register 4 to obtain the hardware version (should be "QLA1"). Note that a flag is set to prevent this broadcast command from being sent over the Firewire bus (i.e., it is only processed by the FPGA that received it via Ethernet). Currently, this is only done for the UDP implementation, but could also be done for Ethernet Raw.
-3. Broadcast quadlet read from register 0 to obtain the board number (bits 27-24). This message is also not sent over the Firewire bus, so it returns the board number of the "hub" board (Ethernet/Firewire bridge).
-4. Scan for up to 16 nodes on the bus, where the following is done for each node:
+2. Broadcast quadlet read from register 4 to obtain the hardware version (should be "QLA1"). Note that a flag is set to prevent this broadcast command from being sent over the Firewire bus (i.e., it is only processed by the FPGA that received it via Ethernet). The read response (from the FPGA) also indicates the current Firewire bus generation.
+3. Broadcast quadlet write to register 1 to initiate a Read of Firewire PHY Register 0. This allows each FPGA board to obtain its Firewire node id.
+4. Broadcast quadlet read from register 0 to obtain the board number (bits 27-24). This message is also not sent over the Firewire bus, so it returns the board number of the "hub" board (Ethernet/Firewire bridge).
+5. Scan for up to 16 nodes on the bus, where the following is done for each node:
    1. Quadlet read from register 4 to obtain the hardware version ("QLA1").
    2. Quadlet read from register 7 to obtain the firmware version.
    3. Quadlet read from register 0 to obtain the board number.
