@@ -10,6 +10,8 @@
  * Added support for 1-wire interface to Dallas DS2505. This requires the bidirectional transceivers available in QLA Rev 1.4+. When enabled, the 1-wire interface uses DOUT3 and DIR34, which is the direction control line for DOUT3/DOUT4. This interface can be used to read the instrument name from the DS2505 chip inside da Vinci instruments.
  * Changed Status/Control Register bit 20, which is masked by bit 21, from "software reset" to "reboot". Setting bits 20 and 21 will cause the FPGA to reboot. This is especially useful after programming a new version of firmware.
  * Initialize encoder counter to midrange (0x800000), rather than 0, to avoid possible overflow on startup.
+ * Changed initial watchdog period from 0xffff (341 msec) to 0x1680 (30 msec).
+ * Added state of IO1[8] to digital input; this FPGA input is not currently connected on the QLA.
  * Added real-time data collection capability (work in process)
  * Added watchdog LED feedback (work in process)
 
