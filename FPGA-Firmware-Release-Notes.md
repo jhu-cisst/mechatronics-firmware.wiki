@@ -12,6 +12,8 @@
  * Initialize encoder counter to midrange (0x800000), rather than 0, to avoid possible overflow on startup.
  * Changed initial watchdog period from 0xffff (341 msec) to 0x1680 (30 msec).
  * Added state of IO1[8] to digital input; this FPGA input is not currently connected on the QLA.
+ * Implemented Configuration ROM (checked by Linux, as reported by "dmesg").
+ * Added waveform table, which allows PC to download precisely timed waveforms to be output by any QLA digital outputs.
  * Added real-time data collection capability (work in process)
  * Added watchdog LED feedback (work in process)
 
