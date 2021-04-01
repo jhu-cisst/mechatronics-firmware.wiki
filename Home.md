@@ -15,45 +15,37 @@ This is the easiest way to add images, which are stored in the _assets_ director
 
 ## List of branches
 * **master**: master branch
+* **feature-digital-control**: digital control on the FPGA, for QLA boards modified as described [here](https://github.com/jhu-cisst/QLA/wiki/Digital-Control-of-Motor-Current)
 * **diagnostic**: **OBSOLETE**; diagnostic firmware, where the DAC output is controlled by the rotary switch  
 
 ## Files 
-* **Generated**: generated .mcs file for programming
+* **Generated**: generated .mcs files for programming
 * **Simulation**: test bed file + old .do file
 * **Verilog**: verilog for all modules 
 * **Chipscope**: chipscope project for debug purpose
    * some data bus and names 
 * **ipcore_dir**: generated ip cores 
-* **FPGA1394_QLA.ipf**: download file (Xilinx iMPACT) 
-* **FPGA1394_QLA.xise**: project file  (Xilinx ISE)
+* **FPGA1394_QLA.ipf, FPGA1394Eth_QLA.ipf**: download file (Xilinx iMPACT)
+* **FPGA1394_QLA.xise, FPGA1394Eth_QLA.xise**: project file  (Xilinx ISE)
 
 
 ## Documentation
-#### How-to and Release Notes
+
+### How-to and Release Notes
 * [How to install Xilinx ISE on Linux](wiki/Install-Xilinx-ISE)
 * [Build instructions](wiki/FPGA-Build-Instructions)
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
-* [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [FPGA firmware release notes](wiki/FPGA-Firmware-Release-Notes)
 
-#### Firmware Doc
+### Firmware Doc
 * [Timing Diagrams](wiki/Timing-Diagrams)
 * [FPGA Module Block Diagram](wiki/FPGA-Module-Diagram)
-
-#### Ethernet-to-FireWire (Experimental)
-
-This was previously called `Eth1394`, but that has been dropped to avoid confusion with an earlier [eth1394 protocol](https://ieee1394.wiki.kernel.org/index.php/Eth1394) for IP over FireWire, which was later superseded by [RFC2734](https://tools.ietf.org/html/rfc2734). We are doing the opposite, which is to send FireWire packets over Ethernet (i.e., within an Ethernet IP frame).
-
-Motivations for creating an Ethernet interface include:
-1. Ethernet connectors are more prevalent in modern computers
-2. The FireWire interface relies on `libraw1394`, which is only available on Linux
-3. The Ethernet interface would be compatible with other platforms, such as Simulink Real-Time (previously called Matlab xPC)
-4. Modern real-time Linux kernels (e.g., Xenomai) support a real-time Ethernet driver (RTnet), but not a real-time FireWire driver
-
-Design details:
+* [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [Ethernet Interface Design](wiki/Ethernet-Interface)
 * [Ethernet Packet Format](wiki/Ethernet-Packet-Format)
+
+Design details:
 
 ## Reference
 * List of Xilinx file suffixes: 

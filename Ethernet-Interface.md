@@ -2,6 +2,17 @@
 
 This page documents the design of the Ethernet interface. In a nutshell, complete FireWire packets (including header and checksum) are packaged in either raw Ethernet frames or in UDP packets. Thus, when the FPGA board receives the packet via Ethernet, minimal effort is required to forward that packet to other nodes (if necessary) via the FireWire bus.
 
+The Ethernet interface was previously called `Eth1394`, but that has been dropped to avoid confusion with an earlier [eth1394 protocol](https://ieee1394.wiki.kernel.org/index.php/Eth1394) for IP over FireWire, which was later superseded by [RFC2734](https://tools.ietf.org/html/rfc2734). We are doing the opposite, which is to send FireWire packets over Ethernet (i.e., within an Ethernet IP frame).
+
+## Motivation
+
+The motivation for creating an Ethernet interface includes:
+
+1. Ethernet connectors are more prevalent in modern computers
+2. The FireWire interface relies on `libraw1394`, which is only available on Linux
+3. The Ethernet interface would be compatible with other platforms, such as Simulink Real-Time (previously called Matlab xPC)
+4. Modern real-time Linux kernels (e.g., Xenomai) support a real-time Ethernet driver (RTnet), but not a real-time FireWire driver
+
 ## System Setup
 
 The following figure depicts the use of the Ethernet interface between the Control PC and the FPGA nodes on the FireWire bus. In this configuration, **FPGA/QLA 1** would act as the Ethernet/FireWire bridge (it would also act as the "hub" node for broadcast transfers).
