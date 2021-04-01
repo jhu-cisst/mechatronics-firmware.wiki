@@ -120,7 +120,9 @@ The Ethernet Raw and Ethernet UDP both follow a similar initialization sequence:
 
 All packets from the PC begin with a control word (2 bytes), with the following format:
 
-| Byte 0: control flags | Byte 1: Firewire bus generation (from PC) |
+|   MS Byte     |          LS Byte                  |
+|---------------|-----------------------------------|
+| Control flags | Firewire bus generation from PC   |
 
 Currently, the only defined control flag is `FW_CTRL_NOFORWARD` (bit 0). All other bits should be set to 0.
 
@@ -128,16 +130,18 @@ Currently, the only defined control flag is `FW_CTRL_NOFORWARD` (bit 0). All oth
 
 All packets sent from the FPGA to the PC end with 4 extra words (8 bytes), with the following format:
 
-| Byte 0: Status flags | Byte 1: Firewire bus generation (from FPGA) |
-| Byte 2: Unused (0)   | Byte 3: number of packet errors |
-| Word 2: Time required for FPGA to receive packet |
-| Word 3: Total time required for FPGA to process packet |
+| Word |                     Contents (# bits)                    |
+|------|---------------------------------------------------------|
+|   0  | Status flags (8), Firewire bus generation from FPGA (8) |
+|   1  | Unused (8), Number of packet errors (8)                 |
+|   2  | Time required for FPGA to receive packet (16)           |
+|   3  | Total time required for FPGA to process packet (16)     |
 
 The status flags are as follows:
 
-|---------------------------------------------------------------------------|
+| 7 | 6 | 5 | 4 |     3        |      2        |      1        |     0      |
+|---|---|---|---|--------------|---------------|---------------|------------|
 | 0 | 0 | 0 | 0 | SummaryError | InternalError | PacketDropped | FwBusReset |
-|---------------------------------------------------------------------------|
 
 * SummaryError: 1 -> a packet error occurred (see Ethernet Status)
 * InternalError: 1 -> an internal error occurred (see Ethernet Status)
