@@ -3,16 +3,14 @@ the Xilinx ISE integrated development environment.
 
 ## Build using CMake
 
-The `cmake` subdirectory contains the files `FindXilinxISE.cmake` and `UseXilinxISE.cmake`.
-The `UseXilinxISE` file defines the following macros:
-
-* `ise_ipcoregen`: this builds the IP Core files used by the firmware
-* `ise_compile_fpga`: this is the main macro that compiles the FPGA firmware, using the Xilinx `xflow` tool with customized `.flw` and `.opt` files
-* `ise_compile_fpga_old`: this is a previous implementation that compiles the FPGA firmware by invoking the individual Xilinx command line tools, such as `xst`, `ngdbuild`, `map` and `par`
+Building with CMake is straighforward if you already know how to use CMake. If not, please see
+the [CMake documentation](https://cmake.org/documentation/). The only possible issue is finding
+the Xilinx command line tools.
 
 CMake will automatically find the Xilinx command line tools if the Xilinx binary directory
 is in the `PATH`.  Otherwise, the easiest way to find them is to first set the `XILINX_ISE_BINARY_DIR`
 variable in CMake and then configure again, which allows CMake to automatically find them.
+
 It is not necessary to add the Xilinx binary directory to your PATH (or LD_LIBRARY_PATH on Linux)
 to be able to compile the software using the CMake-generated makefiles.
 On Linux, it is better not to modify your environment (e.g., do not run `source settings64.sh`,
@@ -28,6 +26,15 @@ and the build will fail when running the `map` tool.
 
 Typing `make generated` or `nmake generated` will copy the MCS files from
 the build tree to the source tree (`Generated` directory) if they are different.
+
+### CMake implementation
+
+The `cmake` subdirectory contains the files `FindXilinxISE.cmake` and `UseXilinxISE.cmake`.
+The `UseXilinxISE` file defines the following macros:
+
+* `ise_ipcoregen`: this builds the IP Core files used by the firmware
+* `ise_compile_fpga`: this is the main macro that compiles the FPGA firmware, using the Xilinx `xflow` tool with customized `.flw` and `.opt` files
+* `ise_compile_fpga_old`: this is a previous implementation that compiles the FPGA firmware by invoking the individual Xilinx command line tools, such as `xst`, `ngdbuild`, `map` and `par`
 
 ## Build using Xilinx ISE
 
