@@ -38,14 +38,12 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * [How to program the FPGA controller board](wiki/FPGA-Program)
 * [FPGA firmware release notes](wiki/FPGA-Firmware-Release-Notes)
 
-### Firmware Doc
+### Firmware Documentation
 * [Timing Diagrams](wiki/Timing-Diagrams)
 * [FPGA Module Block Diagram](wiki/FPGA-Module-Diagram)
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [Ethernet Interface Design](wiki/Ethernet-Interface)
 * [Ethernet Packet Format](wiki/Ethernet-Packet-Format)
-
-Design details:
 
 ## Reference
 * List of Xilinx file suffixes: 

@@ -111,10 +111,45 @@ The Ethernet Raw and Ethernet UDP both follow a similar initialization sequence:
 2. Broadcast quadlet read from register 4 to obtain the hardware version (should be "QLA1"). Note that a flag is set to prevent this broadcast command from being sent over the Firewire bus (i.e., it is only processed by the FPGA that received it via Ethernet). The read response (from the FPGA) also indicates the current Firewire bus generation.
 3. Broadcast quadlet write to register 1 to initiate a Read of Firewire PHY Register 0. This allows each FPGA board to obtain its Firewire node id.
 4. Broadcast quadlet read from register 0 to obtain the board number (bits 27-24). This message is also not sent over the Firewire bus, so it returns the board number of the "hub" board (Ethernet/Firewire bridge).
-5. Scan for up to 16 nodes on the bus, where the following is done for each node:
+5. Scan for up to 16 nodes on the bus, where the following is done for each node (same as Firewire interface):
    1. Quadlet read from register 4 to obtain the hardware version ("QLA1").
    2. Quadlet read from register 7 to obtain the firmware version.
    3. Quadlet read from register 0 to obtain the board number.
+
+### Control Word (**FwCtrl**)
+
+All packets from the PC begin with a control word (2 bytes), with the following format:
+
+| Byte 0: control flags | Byte 1: Firewire bus generation (from PC) |
+
+Currently, the only defined control flag is `FW_CTRL_NOFORWARD` (bit 0). All other bits should be set to 0.
+
+### Extra Words
+
+All packets sent from the FPGA to the PC end with 4 extra words (8 bytes), with the following format:
+
+| Byte 0: Status flags | Byte 1: Firewire bus generation (from FPGA) |
+| Byte 2: Unused (0)   | Byte 3: number of packet errors |
+| Word 2: Time required for FPGA to receive packet |
+| Word 3: Total time required for FPGA to process packet |
+
+The status flags are as follows:
+
+|---------------------------------------------------------------------------|
+| 0 | 0 | 0 | 0 | SummaryError | InternalError | PacketDropped | FwBusReset |
+|---------------------------------------------------------------------------|
+
+* SummaryError: 1 -> a packet error occurred (see Ethernet Status)
+* InternalError: 1 -> an internal error occurred (see Ethernet Status)
+* PacketDropped: 1 -> the packet was dropped due to a Firewire bus reset or a mismatch in the Firewire bus generation number
+* FwBusReset: 1 -> the Firewire bus is being reset
+
+The timing information (Words 2 and 3) is in FPGA clock ticks, which has a resolution of 20.345 nsec (49.152 MHz).
+Note that although the FPGA measures timing for all packets, the PC only receives information for read packets, since write
+packets do not return a result and therefore there is no extra data. But, the time to receive a write packet should be about
+the same as the time to receive a read packet. The total time includes the time to receive the packet and to
+send the response, but the measurement is a little short because it does not include the time to write the value to
+the transmit queue or to queue the packet for transmission.
 
 ### ICMP Echo
 
