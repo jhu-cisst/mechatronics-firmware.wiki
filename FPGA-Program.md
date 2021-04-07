@@ -40,7 +40,7 @@ cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
 # 2 - press 2 to verify firmware
 ```
 
-If this is the first board, start the `pgm1394` with the second board ID.  Once you've programmed the second board in the controller, power-cycle the controller.  You can now use `qladisp` to verify firmware version on both boards.
+If this is the first board, don't forget to run `pgm1394` with the second board ID so both boards in the controller are updated.  Once you've programmed the second board in the controller, power-cycle the controller.  You can now use `qladisp` to verify firmware version on both boards.
 
 
 **NOTE:** The last step is important; if you do not power-cycle the board, you will still read the old firmware version in `qladisp`.
