@@ -34,7 +34,7 @@ cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
 
 # Do not specify the MCS file!  pgm1394 will automatically detect which one to use
 # The 0 should be replaced by the board ID you plan to upgrade
-./pgm1394 0
+./pgm1394 0  # the ./ is required for non ROS users, otherwise, just do:  pgm1394 0
 
 # 1 - press 1 to program firmware
 # 2 - press 2 to verify firmware
