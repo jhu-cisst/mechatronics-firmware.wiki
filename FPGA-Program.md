@@ -2,7 +2,7 @@
 
 ## Updating the Firmware (end users)
 
-If your FPGA board has already been programmed, you can reprogram it via the Firewire interface. This provides the following benefits:
+If your FPGA board has already been programmed, you can reprogram it via the Firewire interface (or the Ethernet interface, if the FPGA has Rev 7+ firmware). This provides the following benefits:
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
@@ -12,15 +12,15 @@ To do this, compile the `pgm1394` program in `Software/programmer` and run it as
 ```sh
   ./pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
-where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected **Do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `eth0`).
+where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected **Do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `udp`).
 
-Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see the 2 FireWire nodes for the controller (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only once both FPGA boards have been upgraded.
+Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see the 2 FireWire nodes for the controller (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only after both FPGA boards have been upgraded.
 
-Finally, make sure you're using the latest software to program your boards, the program `pgm1394` will display the version of the library it is built against, it should be at least 1.3.0.
+Finally, make sure you're using the latest software to program your boards, the program `pgm1394` will display the version of the library it is built against, it should be at least 1.3.0, but 1.6.0 (or later) is recommended.
 
 Detailed Steps: 
 ```sh
-# download firmware Rev7 please download the current revision 
+# download firmware Rev7 
 cd ~/Downloads 
  
 wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev7/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
@@ -43,9 +43,11 @@ cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
 If this is the first board, don't forget to run `pgm1394` with the second board ID so both boards in the controller are updated.  Once you've programmed the second board in the controller, power-cycle the controller.  You can now use `qladisp` to verify firmware version on both boards.
 
 
-**NOTE:** The last step is important; if you do not power-cycle the board, you will still read the old firmware version in `qladisp`.
+**NOTE:** The last step is important; if you do not power-cycle (or reboot) the board, you will still read the old firmware version in `qladisp`.
 
 **NOTE:** If the board id is reported incorrectly after programming, it means that you somehow programmed the wrong firmware image (i.e., programmed V1.x firmware on a V2.x board or V2.x firmware on a V1.x board). The V1.x and V2.x boards have different bit orderings for the board-id switch; the easiest solution is to set the switch to 0 (which is 0 regardless of the bit order) and then program the correct firmware version.
+
+**NOTE:** Once the FPGA has Firmware Rev 7+, `pgm1394` will display an option (8) to reboot and exit.  If you use this option, wait for the FPGA to reboot, then unplug and replug the Firewire cable before proceeding to program the next FPGA board.
 
 ## Programming Setup (programmers only)
 
