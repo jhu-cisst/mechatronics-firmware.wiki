@@ -1,4 +1,4 @@
-### Rev 7.0 (not yet released)
+### [Rev 7.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev7)
  * Ethernet support (for FPGA V2.X). The Ethernet port should be configured for "link local", which assigns a default address of 169.254.x.x.
    * Supports UDP and raw Ethernet frames, which get forwarded to/from the local FireWire network.
    * Implements ARP for IP address resolution
