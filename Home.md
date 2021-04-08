@@ -15,8 +15,8 @@ This is the easiest way to add images, which are stored in the _assets_ director
 
 ## List of branches
 * **master**: master branch
+* **devel**: development branch
 * **feature-digital-control**: digital control on the FPGA, for QLA boards modified as described [here](https://github.com/jhu-cisst/QLA/wiki/Digital-Control-of-Motor-Current)
-* **diagnostic**: **OBSOLETE**; diagnostic firmware, where the DAC output is controlled by the rotary switch  
 
 ## Files 
 * **Generated**: generated .mcs files for programming
