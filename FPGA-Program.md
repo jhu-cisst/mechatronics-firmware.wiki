@@ -8,11 +8,13 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
   * Download the current firmware version from [tag:Rev7](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev7). Note that you only need the file [`FPGA1394-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev7/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394Eth-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev7/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
 
-To do this, compile the `pgm1394` program in `Software/programmer` and run it as follows:
+To do this, use the `pgm1394` program and run it as follows:
 ```sh
-  ./pgm1394 <board-id> [<mcs-file>] [-pP]
+  pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
 where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected **Do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `udp`).
+
+**Note:** `pgm1394` is compiled along the dVRK software and should be in your path if you're using ROS with `catkin build` and have properly source the `devel/setup.bash` file.  If you are not using the full dVRK stack, `pgm1394` can be found under `mechatronics-software/programmer/`.
 
 Before you get started, we strongly recommend to disconnect the FireWire cables from all controllers except the one you plan to upgrade.  Then check that you see the 2 FireWire nodes for the controller (1 for the SUJ controller) using `ls /dev/fw*`.   You should see `fw0`, `fw1` and `fw2`.  To identify the board IDs in the controller you're about to upgrade, start `qladisp` without any command line option.  Please note the two board IDs.  You will then sequentially upgrade the firmware on both boards without powering the controller in between.  Power cycle the controller only after both FPGA boards have been upgraded.
 
@@ -20,21 +22,16 @@ Finally, make sure you're using the latest software to program your boards, the 
 
 Detailed Steps: 
 ```sh
-# download firmware Rev7 
+# Download firmware Rev7 
 cd ~/Downloads 
  
 wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev7/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
 wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev7/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs
 
-# program firmware (for board 0)
-
-# NOTE: for users NOT using ROS catkin tools
-# for ROS users, source your devel/setup.bash and pgm1394 will be in your path
-cd ~/dev/cisst/build/cisst/bin    # cd to pgm1394 path (non ROS users!)
-
+# Program firmware (for board 0)
 # Do not specify the MCS file!  pgm1394 will automatically detect which one to use
 # The 0 should be replaced by the board ID you plan to upgrade
-./pgm1394 0  # the ./ is required for non ROS users, otherwise, just do:  pgm1394 0
+pgm1394 0
 
 # 1 - press 1 to program firmware
 # 2 - press 2 to verify firmware
