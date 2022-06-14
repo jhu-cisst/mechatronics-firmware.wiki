@@ -9,8 +9,10 @@ There are three supported protocols:
 
 The Amp1394 software will use PROTOCOL_SEQ_RW if any connected FPGA board has firmware Rev 3 or below. It will use PROTOCOL_SEQ_R_BC_W (broadcast writes) if all connected FPGA boards have firmware Rev 4 or higher. With firmware Rev 4 or higher, it is also possible to use PROTOCOL_BC_QRW, where the PC sends a "query" broadcast message which causes all FPGA boards to send their feedback information; this feedback is cached on all FPGA boards, so the PC can then read all feedback from a single board (this board is called the Hub). This protocol is not the default due to some reported hardware issues described below, but can be enabled via software.
 
-**NOTE:** 
-Firmware Rev 7 introduced substantial changes to the broadcast protocols (PROTOCOL_SEQ_R_BC_W and PROTOCOL_BC_QRW) and thus those protocols can only be used if all boards are Rev 4-6 or all boards are Rev 7 (i.e., it cannot be used with a mix of Rev 4-6 and Rev 7 boards).
+**NOTES:** 
+1. Firmware Rev 7 introduced substantial changes to the broadcast protocols (PROTOCOL_SEQ_R_BC_W and PROTOCOL_BC_QRW) and thus those protocols can only be used if all boards are Rev 4-6 or all boards are Rev 7 (i.e., it cannot be used with a mix of Rev 4-6 and Rev 7 boards).
+
+2. Firmware Rev 8 also introduced substantial changes to the broadcast protocols and thus they cannot be used with a mix of firmware revisions (i.e., all boards should be Rev 8 to use latest protocols).
 
 **NOTE:**
 Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have implementation issues and may drop packets, e.g. Ricoh R5C832 card used on Lenovo T530. Note, if you have this issue, very likely you cannot verify the firmware using _pgm1394_.
@@ -51,7 +53,7 @@ NOTE:
  * data in broadcast mode need to set bit 27-24 to be targeted board's board ID, note this is different from regular packet 
  * Link: [Interface Specification](https://github.com/jhu-cisst/mechatronics-software/wiki/Interface-Specification)
 
-### Broadcast Packet from FPGA
+### Broadcast Packet from FPGA (Firmware Rev 4-7)
 Packet format 
 ```
 | dest_id = 0xFFFF | tl  |rt| tcode| pri |     tcode = 0x1  pri = 0xA
@@ -72,7 +74,8 @@ NOTE:
  * data block format is same as block read response, see [Interface Specification](https://github.com/jhu-cisst/mechatronics-software/wiki/Interface-Specification)
 
 ### Hub Memory Format 
-Hub memory is allocated as a 2048 bytes memory block with 9-bit address bit, each data is a quadlet. The high four address bits [8:5] is for the FPGA board ID. Thus, each FPGA needs to broadcast its status data block to its reserved address. See HubReg.v
+Hub memory is allocated as a 2048 bytes memory block with 9-bit address bits (512 x 32 bits, where each entry is a 32-bit quadlet).
+For firmware prior to Rev 8, four address bits [8:5] specify the FPGA board ID. Thus, each FPGA needs to broadcast its status data block to its reserved address. Starting with Rev 8, the status data blocks are stored contiguously in the memory, rather than to a reserved address range. See HubReg.v
 
 Firmware Rev 7+ modified the block read from Hub memory to become a contiguous read of quadlets. For example, if boards 0, 4, and 9 are the only boards connected in a system, the host PC should perform a block read of 87 quadlets (3 boards x 29 quadlets/board) to obtain the data from those boards. With previous versions of firmware, it would have been necessary to read data from at least 10 boards (to get the data for boards 0, 4 and 9). Also, with Firmware Rev 7+, reading an extra quadlet (e.g., 88 quadlets in the above example) will return timing information in the last quadlet.
 
