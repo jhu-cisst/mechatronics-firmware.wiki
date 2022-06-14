@@ -53,12 +53,13 @@ NOTE:
  * data in broadcast mode need to set bit 27-24 to be targeted board's board ID, note this is different from regular packet 
  * Link: [Interface Specification](https://github.com/jhu-cisst/mechatronics-software/wiki/Interface-Specification)
 
-### Broadcast Packet from FPGA (Firmware Rev 4-7)
-Packet format 
+### Broadcast Packet from FPGA
+
+Packet format  (Firmware Rev 4-7)
 ```
 | dest_id = 0xFFFF | tl  |rt| tcode| pri |     tcode = 0x1  pri = 0xA
 | src_id = Node_pc |     0xFFFF          |  
-|     0xFFX0 0000                        |     X is the FPGA bid (rotary switch)
+|     0xFFX0 0000                        |     X is the FPGA bid (rotary switch) -- not sure this is correct (see below)
 |    data_len      |  ext_code = 0x0000  |
 |             header_CRC                 |
 |      seq no.     |  board exist flag   |
@@ -67,9 +68,23 @@ Packet format
 |           last data block              |
 |              data CRC                  |
 ```
+Packet format  (Firmware Rev 8)
+```
+| dest_id = 0xFFFF | tl  |rt| tcode| pri |     tcode = 0x1  pri = 0xA
+| src_id = Node_pc |     0xFFFF          |  
+|     0xFF00 1000                        |
+|    data_len      |  ext_code = 0x0000  |
+|             header_CRC                 |
+|      seq no.     |  block size (quads) |
+|             data block                 |     
+|               ......                   |
+|           last data block              |
+|              data CRC                  |
+```
+
 NOTE:
- * Pri must be set to 0xA. Pri is not used in cable environment in usual application and is reused here to distinguish between block broadcast packet from PC or FPGA node. 
- * dest addr = 0xFFFF FFX0 0000, X should be set as FPGA bid ID
+ * Pri must be set to 0xA. Pri is not used in cable environment in usual application and is reused here to distinguish between block broadcast packet from PC or FPGA node. [Not sure if this is still needed]
+ * Firmware Rev 4-7, dest addr = 0xFFFF FFX0 0000, X should be set as FPGA bid ID [This may not be correct, code seems to use 0xFFFF FF00 1xX0, where xX is the board id in bits 5-8]
  * a sequence number is included for safety check 
  * data block format is same as block read response, see [Interface Specification](https://github.com/jhu-cisst/mechatronics-software/wiki/Interface-Specification)
 
