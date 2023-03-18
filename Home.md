@@ -1,5 +1,5 @@
 ## About
-This is the firmware, written in Verilog, for the Spartan 6 FPGA on the FPGA1394 board. It can be compiled with the Xilinx ISE software. Note that the latest Xilinx software, Vivado Design Suite, does not support the Spartan 6.
+This is the firmware, written in Verilog, for the Xilinx FPGA on the FPGA1394 board, which is Spartan 6 for FPGA1394 V1, V2 and Zynq 7000 for FPGA1394 V3. It can be compiled with the Xilinx ISE software. Note that the latest Xilinx software, Vivado Design Suite, does not support the Spartan 6. While Vivado can be used to compile the firmware for the Zynq 7000, it is more convenient to keep all firmware in the same repository and use the same build tools.
 
 See http://jhu-cisst.github.io/mechatronics/ for board details.
 
@@ -24,9 +24,10 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * **Verilog**: verilog for all modules 
 * **Chipscope**: chipscope project for debug purpose
    * some data bus and names 
-* **ipcore_dir**: generated ip cores 
-* **FPGA1394_QLA.ipf, FPGA1394Eth_QLA.ipf**: download file (Xilinx iMPACT)
-* **FPGA1394_QLA.xise, FPGA1394Eth_QLA.xise**: project file  (Xilinx ISE)
+* **ipcore_dir**: generated ip cores for any FPGA version
+* **ipcorev3_dir**: generated ip cores for FPGA V3
+* **FPGA1394V1-QLA.ipf, FPGA1394V2-QLA.ipf**: download file (Xilinx iMPACT)
+* **FPGA1394V1-QLA.xise, FPGA139V2-QLA.xise**: project file  (Xilinx ISE); recommended to use CMake instead
 
 
 ## Documentation

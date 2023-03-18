@@ -1,5 +1,5 @@
 ### About 
-This page documents the Ethernet packet format for communicating with the FPGA/QLA boards. Note that Ethernet is only
+This page documents the Ethernet packet format for communicating with the FPGA boards. Note that Ethernet is only
 used to interface to the first FPGA board, which then acts as a "bridge" (or "hub") to the other FPGA boards connected
 via FireWire (IEEE-1394). Thus, the basic approach is to place a complete Firewire packet inside an Ethernet packet.
 There are two supported protocols:  Ethernet Raw and Ethernet UDP. In both cases, the PC places a "control" word (**FwCtrl**)
@@ -13,7 +13,7 @@ The UDP protocol is recommended for maximum portability.
 Terminology: 
 * **PC**: control computer 
 * **Bridge**: Ethernet to FireWire FPGA bridge board
-* **FPGA**: JHU FPGA1394_QLA controller board
+* **FPGA**: JHU FPGA1394 board (with companion board such as QLA)
 
 ### Ethernet Raw
 

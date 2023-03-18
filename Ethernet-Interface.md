@@ -20,11 +20,11 @@ The following figure depicts the use of the Ethernet interface between the Contr
 ![Example system setup](assets/Ethernet-Setup.png)
 
 ## Verilog Source Code
-The Ethernet interface is provided in the file `EthernetIO.v`. Previously, the low-level interface to the Micrel KSZ8851 was provided in a separate file (`KSZ8851.v`), but this functionality has been merged into `EthernetIO.v`.
+The Ethernet interface is provided in the file `EthernetIO.v` and in the relevant link-layer (PHY) file, which is `KSZ8851.v` for FPGA V2 and `RTL8211F.v` for FPGA V3.
 
 ## FireWire Changes
 
-The `FireWire.v` implements the IEEE-1394 (FireWire) interface. The initial implementation assumed that the FPGA board would be a "slave" node, reacting to frames received (primarily from the control PC). With the Ethernet interface, however, the FireWire module is called to perform a **given** task (according to the FSM). We can do this because the bridge acts as a "**commander**" for other nodes on the FireWire bus. Thus, for the Ethernet board, the FireWire module had to be modified to add the following capabilities, which would normally be performed by the control PC:
+The `FireWire.v` implements the IEEE-1394 (FireWire) interface. The initial implementation assumed that the FPGA board would be a peripheral node, reacting to frames received (primarily from the control PC). With the Ethernet interface, however, the FireWire module is called to perform a **given** task (according to the FSM). We can do this because the bridge acts as a "**commander**" for other nodes on the FireWire bus. Thus, for the Ethernet board, the FireWire module had to be modified to add the following capabilities, which would normally be performed by the control PC:
  * transmit PC request
  * transmit broadcast read (BC) request
  * receive ACK for PC request
@@ -36,7 +36,7 @@ The completion of each task is indicated by a specific **trigger**, which will d
 
 ## Ethernet Packets
 
-The FPGA1394Eth_QLA implementation uses valid MAC addresses; specifically, it uses the PC MAC address for the PC, and the following MAC address for the FPGA: FA:61:0E:13:94:0n, where n is the FPGA board number (0-F).  Note that the MAC address is based on the Company ID (CID) obtained for LCSR from IEEE, which is FA:61:0E.
+The implementation uses valid MAC addresses; specifically, it uses the PC MAC address for the PC, and the following MAC address for the FPGA: FA:61:0E:13:94:0n, where n is the FPGA board number (0-F).  Note that the MAC address is based on the Company ID (CID) obtained for LCSR from IEEE, which is FA:61:0E.
 
 See [[here|Ethernet-Packet-Format]] for details about the Ethernet packets.
 
