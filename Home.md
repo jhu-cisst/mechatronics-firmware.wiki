@@ -26,7 +26,6 @@ This is the easiest way to add images, which are stored in the _assets_ director
    * some data bus and names 
 * **ipcore_dir**: generated ip cores for any FPGA version
 * **ipcorev3_dir**: generated ip cores for FPGA V3
-* **FPGA1394V1-QLA.ipf, FPGA1394V2-QLA.ipf**: download file (Xilinx iMPACT)
 * **FPGA1394V1-QLA.xise, FPGA139V2-QLA.xise**: project file  (Xilinx ISE); recommended to use CMake instead
 
 

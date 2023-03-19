@@ -70,10 +70,9 @@ If you are familiar with ISE and FPGA you can skip this section, otherwise the f
    * Simulation: simulation codes (xxx.do) are in this folder
    * Verilog: 
      * xxx.v: verilog format source code
-     * XC6S45.ucf: User Constraint File (see next section for details)
-   * FPGA1394-QLA.ipf: iMPACT Programming File
-   * FPGA1394-QLA.xise: ISE project file (Rev 1.x boards)
-   * FPGA1394Eth-QLA.xise: ISE project file (Rev 2.x boards)
+     * xxx.ucf: User Constraint File (see next section for details)
+   * FPGA1394V1-QLA.xise: ISE project file (Rev 1.x boards)
+   * FPGA1394V2-QLA.xise: ISE project file (Rev 2.x boards)
 
 #### File type
  * .xise file
@@ -82,7 +81,8 @@ If you are familiar with ISE and FPGA you can skip this section, otherwise the f
  * .ipf file
    * This is the iMPACT Programming File (ipf), which stores all information about programming the FPGA chip.
    * Specify different .ipf file at PROM/ACS properties 
- * .ucf file
+   * NOTE: As of March 2023, .ipf file is no longer included in repository
+* .ucf file
    * User Constraint File: store FPGA PIN assignment and time constraints information
    * Create .ucf file: http://www.xilinx.com/itp/xilinx10/books/docs/qst/qst.pdf
    * NOTE: .ucf file is linked to one top-module configuration, so if you change your project top module then chances are you need to create a new .ucf file or just relink the existing ucf file to your new top module by adding the source file to the top-module.
