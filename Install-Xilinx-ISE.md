@@ -1,5 +1,7 @@
 ## About
 This page documents how to install Xilinx ISE and USB cable driver on Linux (Ubuntu).
+It also documents a solution for running Xilinx Platform Studio (XPS) in newer versions
+of Linux (e.g., Ubuntu 18.04+).
 
 ## Download
 Download from Xilinx website:   
@@ -16,7 +18,7 @@ NOTE: Do not install cable driver!!!
 
 
 ## Set Environment Variables
-Add the following function into your ~/.bashrc file, and call this function `loadXilinx` from terminal whenever you need to load environment variables for Xilinx. 
+Add the following function into your ~/.bashrc file, and call this function `loadXilinx` from terminal whenever you need to load environment variables for Xilinx. Note, however, that if you are using CMake to build the firmware, you do not need to set the environment variables.
 ```sh
 function loadXilinx() {  
     # use settings32.sh if your system is 32-bit                                                    
@@ -38,7 +40,7 @@ connect to the Xilinx website. For these steps to work, either or both of the fo
 2. If you are using Firefox, the license manager may fail to launch Firefox, showing an error such as `GLIBCXX_3.4.10` not found. This can be fixed by replacing the `libstdc++.so.6` in the Xilinx `common/lib/lin64` directory with a soft link to the standard library (e.g., in `/usr/lib/x86_64-linux-gnu`). This change can be reverted after getting the license file.
 
 ## Install USB Cable Driver
-This is the tricky part. I found this http://www.rmdir.de/~michael/xilinx/ working on my setup.  
+This is the tricky part. I found this http://www.rmdir.de/~michael/xilinx/ working on my setup.
 * Setup
   * ISE: 13.4
   * OS: Ubuntu LTS 12.04 64-bit  
@@ -71,6 +73,8 @@ function loadXilinx() {
 }
 ```
 
+**Note:** It is probably easier to just use Vivado for JTAG programming.
+
 ## Run programs
 Make sure all the environment variables have been set up before you try to start any Xilinx programs by calling loadXilinx() in terminal. 
 
@@ -80,7 +84,7 @@ ise
 ```
 
 ## Xilinx Platform Studio Setup
-For users using Ubuntu 18.04 or above, you may experience problems using Xilinx Platform Studio (XPS), e.g., it only serves as a text editor. This is because the old ``libstdc++`` libraries do not work with newer versions of Ubuntu/Linux, i.e., any version upper than and including 18.04. The solution is to move the incompatible libraries to a different folder so that XPS cannot find them.
+With Ubuntu 18.04 or above, you may experience problems using Xilinx Platform Studio (XPS), e.g., it only serves as a text editor. This is because the old ``libstdc++`` libraries do not work with newer versions of Ubuntu/Linux, i.e., any version greater than and including 18.04. The solution is to move the incompatible libraries to a different folder so that XPS cannot find them.
 
 ```
 sudo mkdir /opt/Xilinx/14.7/ISE_DS/ISE/lib/lin64/<backup-folder> 
@@ -90,15 +94,16 @@ sudo mkdir /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/<backup-folder>
 sudo mv /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/libstdc++* /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/<backup-folder>/
 ```
 
-It assumes you installed Xilinx Development Kit in ``/opt``. If not, replace ``/opt`` with the path to your Xilinx Development Kit.
+This assumes you installed Xilinx Development Kit in ``/opt``. If not, replace ``/opt`` with the path to your Xilinx Development Kit.
 
-## Reference
+## References
 * http://www.rmdir.de/~michael/xilinx/
 * https://github.com/lerwys/Installation_instructions/blob/master/FPGA_TOOLS_log
 
 ## Contact
-Zihan Chen  
-zihan.chen at jhu.edu
 
 Jintan Zhang  
 jzhan247 at jhu.edu
+
+Peter Kazanzides
+pkaz at jhu.edu
