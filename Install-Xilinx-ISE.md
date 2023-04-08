@@ -79,6 +79,19 @@ Make sure all the environment variables have been set up before you try to start
 ise
 ```
 
+## Xilinx Platform Studio Setup
+For users using Ubuntu 18.04 or above, you may experience problems using Xilinx Platform Studio (XPS), e.g., it only serves as a text editor. This is because the old ``libstdc++`` libraries do not work with newer versions of Ubuntu/Linux, i.e., any version upper than and including 18.04. The solution is to move the incompatible libraries to a different folder so that XPS cannot find them.
+
+```
+sudo mkdir /opt/Xilinx/14.7/ISE_DS/ISE/lib/lin64/<backup-folder> 
+sudo mv /opt/Xilinx/14.7/ISE_DS/ISE/lib/lin64/libstdc++* /opt/Xilinx/14.7/ISE_DS/ISE/lib/lin64/<backup-folder>/
+ 
+sudo mkdir /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/<backup-folder> 
+sudo mv /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/libstdc++* /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/<backup-folder>/
+```
+
+It assumes you installed Xilinx Development Kit in ``/opt``. If not, replace ``/opt`` with the path to your Xilinx Development Kit.
+
 ## Reference
 * http://www.rmdir.de/~michael/xilinx/
 * https://github.com/lerwys/Installation_instructions/blob/master/FPGA_TOOLS_log
@@ -86,3 +99,6 @@ ise
 ## Contact
 Zihan Chen  
 zihan.chen at jhu.edu
+
+Jintan Zhang  
+jzhan247 at jhu.edu
