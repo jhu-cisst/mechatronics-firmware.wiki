@@ -1,9 +1,9 @@
-# How to program the FPGA controller board (Rev 1.x and Rev 2.x)
+# How to program the FPGA controller board
 
 ## Summary
 
 This page documents how to update the firmware for FPGA1394 Rev 1.x and Rev 2.x, which both use the Xilinx Spartan 6 FPGA.
-The firmware must actually be written to the M25P16 Configuration PROM on those boards.
+The firmware must actually be written to the M25P16 Configuration PROM on those boards, as documented on this page.
 
 For FPGA1394 Rev 3.x, the firmware is stored on the MicroSD card, so it is only necessary to update the files on this card.
 The rest of this page can be ignored.
