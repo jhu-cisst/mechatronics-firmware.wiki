@@ -1,3 +1,48 @@
+### Rev 8.0 (not yet released)
+ * Supports FPGA V3.X, which uses the Xilinx Zynq XC7Z020 and contains two Ethernet and two IEEE-1394 (Firewire) ports. There are four variations of firmware for FPGA V3.X, which support two boards in addition to the QLA:
+   * FPGA1394V3-QLA:  FPGA V3.X combined with Quad Linear Amplifier (QLA), which is directly compatible with the FPGA V1.X and V2.X firmware.
+   * FPGA1394V3-DQLA: FPGA V3.X combined with Dual Quad Linear Amplifier (DQLA), enabling one FPGA board to drive two QLAs.
+   * FPGA1394V3-DRAC: FPGA V3.X combined with dRAC for controlling the dVRK-Si PSM or ECM.
+   * FPGA1394V3-BCFG: FPGA V3.X boot configuration firmware that detects which board is connected.
+ * Renamed FPGA1394-QLA to FPGA1394V1-QLA and FPGA1394Eth-QLA to FPGA1394V2-QLA to achieve a consistent naming convention.
+ * Changes to the real-time block read and write formats. As a result, the broadcast read/write protocols require that all (or no) FPGA boards have Firmware Rev 8 (i.e., cannot have mix of Rev 8 and older firmware, unless using the less efficient sequential read/write protocol):
+   * Added header quadlet to real-time block write that specifies target board id and block length
+   * Changed real-time block read to support different numbers of motors and encoders, which is required for dRAC
+   * Added motor status register to real-time block read
+ * Support reading of Dallas DS2505 PROM via DS2480B driver in addition to direct 1-wire interface (Rev 7.0 supported only the 1-wire interface)
+ * Support QLA Rev 1.5+:
+   * Can use 1 quad DAC (LTC2604) instead of 4 single DAC (LTC2601)
+   * Interface to MAX7317 I/O expander on QLA, which provides capability to:
+     * Enable/disable the follower OPA549 amplifier on each of the four channels
+     * Switch between analog current and voltage control on each of the four channels
+     * Indicate whether +12V present on safety line
+     * Support measurement of motor power supply voltage
+   * Added bits to Status/Control Register for QLA (DQLA and dRAC use new register definitions):
+     * Read whether QLA I/O expander was detected (i.e., whether QLA is Rev 1.5+)
+     * Write to redetect whether QLA I/O expander present
+     * Read which DAC type was detected (1xLTC2604 or 4xLTC2601)
+     * Write to redetect QLA DAC type
+     * Read whether +12V detected on safety line
+   * Added bit to Digital Input/Output Register for determining motor power supply voltage
+   * Added bits to DAC output register to enable axis and to specify control mode
+     * Enabling axis through Status Register deprecated for QLA (not supported for other boards)
+   * Added following new registers:
+     * Motor Config
+     * Motor Status
+   * Added motor current safety check when in voltage control mode
+     * Current limit specified via Motor Config register
+   * Added watchdog period feedback via LEDs
+   * Significant updates to improve modularity of source code, including:
+     * Separate files for each version of FPGA (V1, V2, V3)
+     * Separate files for each type of attached board (QLA, DQLA, DRAC)
+     * Moved KSZ8851 interface from EthernetIO to separate file and made EthernetIO compatible with both KSZ8851 (FPGA V2.X) and RTL8211F (FPGA V3.X)
+     * Consolidated motor channel code in MotorChannelQLA.v
+   * CMake changes:
+     * Support use of XPS (platgen) for Zynq PS7 and gmii-to-rgmii IP cores
+     * Use XCP files instead of XCO for coregen
+     * Use CMake functions instead of macros
+     * Generate mechatronics-firmware-config.cmake in build tree
+
 ### [Rev 7.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev7)
  * Ethernet support (for FPGA V2.X). The Ethernet port should be configured for "link local", which assigns a default address of 169.254.x.x.
    * Supports UDP and raw Ethernet frames, which get forwarded to/from the local FireWire network.
