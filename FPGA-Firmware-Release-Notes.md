@@ -25,7 +25,7 @@
      * Read whether +12V detected on safety line
    * Added bit to Digital Input/Output Register for determining motor power supply voltage
    * Added bits to DAC output register to enable axis and to specify control mode
-     * Enabling axis through Status Register deprecated for QLA (not supported for other boards)
+     * Enabling axis through Status/Control Register deprecated for QLA (not supported for other boards)
    * Added following new registers:
      * Motor Config
      * Motor Status
