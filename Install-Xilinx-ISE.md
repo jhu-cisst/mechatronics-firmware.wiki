@@ -16,6 +16,7 @@ chmod +x xsetup
 ```
 NOTE: Do not install cable driver!!!
 
+NOTE: It is necessary to install libncurses5 on Ubuntu 20.04 (and probably other versions)
 
 ## Set Environment Variables
 Add the following function into your ~/.bashrc file, and call this function `loadXilinx` from terminal whenever you need to load environment variables for Xilinx. Note, however, that if you are using CMake to build the firmware, you do not need to set the environment variables.
