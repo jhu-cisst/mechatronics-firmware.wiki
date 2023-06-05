@@ -1,6 +1,6 @@
 ## About
 This page documents how to install Xilinx ISE and USB cable driver on Linux (Ubuntu).
-It also documents a solution for running Xilinx Platform Studio (XPS) in newer versions
+It also documents solutions for running Xilinx Coregen and Xilinx Platform Studio (XPS) in newer versions
 of Linux (e.g., Ubuntu 18.04+).
 
 ## Download
