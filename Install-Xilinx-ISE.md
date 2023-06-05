@@ -84,6 +84,13 @@ Make sure all the environment variables have been set up before you try to start
 ise
 ```
 
+## Xilinx Coregen
+
+On newer versions of Ubuntu, coregen will fail due to the use of an older version of Java (Java5). The solution is to instead use Java6. The following commands back up the default version of java and then replace it with a link to java6.
+```
+mv /opt/Xilinx/14.7/ISE_DS/ISE/java/lin64/jre/bin/java /opt/Xilinx/14.7/ISE_DS/ISE/java/lin64/jre/bin/java.old
+ln -s /opt/Xilinx/14.7/ISE_DS/ISE/java6/lin64/jre/bin/java /opt/Xilinx/14.7/ISE_DS/ISE/java/lin64/jre/bin/java
+```
 ## Xilinx Platform Studio Setup
 With Ubuntu 18.04 or above, you may experience problems using Xilinx Platform Studio (XPS), e.g., it only serves as a text editor. This is because the old ``libstdc++`` libraries do not work with newer versions of Ubuntu/Linux, i.e., any version greater than and including 18.04. The solution is to move the incompatible libraries to a different folder so that XPS cannot find them.
 
