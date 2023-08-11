@@ -1,4 +1,4 @@
-### Rev 8.0 (not yet released)
+### [Rev 8.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev8)
  * Supports FPGA V3.X, which uses the Xilinx Zynq XC7Z020 and contains two Ethernet and two IEEE-1394 (Firewire) ports. There are four variations of firmware for FPGA V3.X, which support two boards in addition to the QLA:
    * FPGA1394V3-QLA:  FPGA V3.X combined with Quad Linear Amplifier (QLA), which is directly compatible with the FPGA V1.X and V2.X firmware.
    * FPGA1394V3-DQLA: FPGA V3.X combined with Dual Quad Linear Amplifier (DQLA), enabling one FPGA board to drive two QLAs.
