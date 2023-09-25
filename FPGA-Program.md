@@ -14,13 +14,13 @@ If your FPGA board has already been programmed, you can reprogram it via the Fir
  * No special cable is needed
  * It is much faster than the Xilinx programmer
  * If you have the hex file (MCS file), then you don't even need the Xilinx ISE software and you can ignore the rest of this page
-  * Download the current firmware version from [tag:Rev7](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev7). Note that you only need the file [`FPGA1394-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev7/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394Eth-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev7/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
+  * Download the current firmware version from [tag:Rev8](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev8). Note that you only need the file [`FPGA1394V1-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev8/FPGA1394_QLA/Generated/FPGA1394V1-QLA.mcs) (for Rev 1.x boards) or the file [`FPGA1394V2-QLA.mcs`](https://github.com/jhu-cisst/mechatronics-firmware/blob/Rev8/FPGA1394_QLA/Generated/FPGA1394V2-QLA.mcs) (for Rev 2.x boards, with Ethernet connector).
 
 To do this, use the `pgm1394` program and run it as follows:
 ```sh
   pgm1394 <board-id> [<mcs-file>] [-pP]
 ```
-where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394-QLA.mcs` or `FPGA1394Eth-QLA.mcs`, depending on which FPGA version is detected **Do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `udp`).
+where `board-id` is the board ID switch setting (0-15), `mcs-file` is the name of the MCS file containing the FPGA firmware (the software chooses the correct default, either `FPGA1394V1-QLA.mcs` or `FPGA1394V2-QLA.mcs`, depending on which FPGA version is detected; **do not specify the mcs file unless you need to force a specific firmware type**), and `P` is the port number (default is FireWire port 0) or port name (e.g., `fw0` or `udp`). For backward compatibility, if `FPGA1394V1-QLA.mcs` and/or `FPGA1394V2-QLA.mcs` are not found, the system will search for `FPGA1394-QLA.mcs` and/or `FPGA1394Eth-QLA.mcs` (i.e., the file names for Firmware Rev 1-7).
 
 **Note:** `pgm1394` is compiled along the dVRK software and should be in your path if you're using ROS with `catkin build` and have properly source the `devel/setup.bash` file.  If you are not using the full dVRK stack, `pgm1394` can be found under `mechatronics-software/programmer/`.
 
@@ -33,8 +33,8 @@ Detailed Steps:
 # Download firmware Rev7 
 cd ~/Downloads 
  
-wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev7/FPGA1394_QLA/Generated/FPGA1394-QLA.mcs
-wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev7/FPGA1394_QLA/Generated/FPGA1394Eth-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev8/FPGA1394_QLA/Generated/FPGA1394V1-QLA.mcs
+wget https://raw.githubusercontent.com/jhu-cisst/mechatronics-firmware/Rev8/FPGA1394_QLA/Generated/FPGA1394V2-QLA.mcs
 
 # Program firmware (for board 0)
 # Do not specify the MCS file!  pgm1394 will automatically detect which one to use
@@ -62,6 +62,7 @@ The boards can always be programmed via the JTAG interface, which requires the f
 
  * Xilinx JTAG-USB Programming Cable: The one from Digilent Inc. works fine. http://www.digilentinc.com/Products/Detail.cfm?Prod=XUP-USB-JTAG
  * Computer with Xilinx ISE: Xilinx has free ISE WebPACK tool. http://www.xilinx.com/support/download/index.htm
+ * It is also possible to use the Xilinx Vivado toolset to program the FPGA
 
 ## FPGA Firmware 
 
