@@ -17,31 +17,32 @@
      * Switch between analog current and voltage control on each of the four channels
      * Indicate whether +12V present on safety line
      * Support measurement of motor power supply voltage
-   * Added bits to Status/Control Register for QLA (DQLA and dRAC use new register definitions):
-     * Read whether QLA I/O expander was detected (i.e., whether QLA is Rev 1.5+)
-     * Write to redetect whether QLA I/O expander present
-     * Read which DAC type was detected (1xLTC2604 or 4xLTC2601)
-     * Write to redetect QLA DAC type
-     * Read whether +12V detected on safety line
-   * Added bit to Digital Input/Output Register for determining motor power supply voltage
-   * Added bits to DAC output register to enable axis and to specify control mode
-     * Enabling axis through Status/Control Register deprecated for QLA (not supported for other boards)
-   * Added following new registers:
-     * Motor Config
-     * Motor Status
-   * Added motor current safety check when in voltage control mode
-     * Current limit specified via Motor Config register
-   * Added watchdog period feedback via LEDs
-   * Significant updates to improve modularity of source code, including:
-     * Separate files for each version of FPGA (V1, V2, V3)
-     * Separate files for each type of attached board (QLA, DQLA, DRAC)
-     * Moved KSZ8851 interface from EthernetIO to separate file and made EthernetIO compatible with both KSZ8851 (FPGA V2.X) and RTL8211F (FPGA V3.X)
-     * Consolidated motor channel code in MotorChannelQLA.v
-   * CMake changes:
-     * Support use of XPS (platgen) for Zynq PS7 and gmii-to-rgmii IP cores
-     * Use XCP files instead of XCO for coregen
-     * Use CMake functions instead of macros
-     * Generate mechatronics-firmware-config.cmake in build tree
+ * Added bits to Status/Control Register for QLA (DQLA and dRAC use new register definitions):
+   * Read whether QLA I/O expander was detected (i.e., whether QLA is Rev 1.5+)
+   * Write to redetect whether QLA I/O expander present
+   * Read which DAC type was detected (1xLTC2604 or 4xLTC2601)
+   * Write to redetect QLA DAC type
+   * Read whether +12V detected on safety line (QLA Rev 1.5+)
+ * Added bit to Digital Input/Output Register for determining motor power supply voltage (QLA Rev 1.5+)
+ * Added bits to DAC output register to enable axis and to specify control mode
+   * Enabling axis through Status/Control Register deprecated for QLA (not supported for other boards)
+   * Voltage control mode only supported for QLA Rev 1.5+
+ * Added following new registers:
+   * Motor Config
+   * Motor Status
+ * Added motor current safety check when in voltage control mode
+   * Current limit specified via Motor Config register
+ * Added watchdog period feedback via LEDs
+ * Significant updates to improve modularity of source code, including:
+   * Separate files for each version of FPGA (V1, V2, V3)
+   * Separate files for each type of attached board (QLA, DQLA, DRAC)
+   * Moved KSZ8851 interface from EthernetIO to separate file and made EthernetIO compatible with both KSZ8851 (FPGA V2.X) and RTL8211F (FPGA V3.X)
+   * Consolidated motor channel code in MotorChannelQLA.v
+ * CMake changes:
+   * Support use of XPS (platgen) for Zynq PS7 and gmii-to-rgmii IP cores
+   * Use XCP files instead of XCO for coregen
+   * Use CMake functions instead of macros
+   * Generate mechatronics-firmware-config.cmake in build tree
 
 ### [Rev 7.0](https://github.com/jhu-cisst/mechatronics-firmware/tree/Rev7)
  * Ethernet support (for FPGA V2.X). The Ethernet port should be configured for "link local", which assigns a default address of 169.254.x.x.
