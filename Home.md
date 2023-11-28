@@ -16,7 +16,7 @@ git clone https://github.com/jhu-cisst/mechatronics-firmware.wiki.git
 This is the easiest way to add images, which are stored in the _assets_ directory. Note that the source files (e.g., Powerpoint) for some images are included.
 
 ## List of branches
-* **master**: master branch
+* **main**: main branch
 * **devel**: development branch
 * **feature-digital-control**: digital control on the FPGA, for QLA boards modified as described [here](https://github.com/jhu-cisst/QLA/wiki/Digital-Control-of-Motor-Current)
 
