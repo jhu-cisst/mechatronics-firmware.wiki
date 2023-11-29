@@ -38,7 +38,7 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * [Build instructions](wiki/FPGA-Build-Instructions)
 * [FPGA Debug: ChipScope](wiki/FPGA-ChipScope)
 * [How to program the FPGA controller board](wiki/FPGA-Program)
-* [FPGA firmware release notes](wiki/FPGA-Firmware-Release-Notes)
+* [FPGA firmware releases](https://github.com/jhu-cisst/mechatronics-firmware/releases)
 
 ### Firmware Documentation
 * [Timing Diagrams](wiki/Timing-Diagrams)
