@@ -84,5 +84,5 @@ Steps to program board:
  4. Use your JTAG programming software to program the FPGA using the `.bit` file
     * For Xilinx Vivado, choose "Open Hardware Manager", followed by "Open target", "Auto Connect"
  5. Once the FPGA is programmed, do not turn off power; you should be able to access it via FireWire or Ethernet (there is no need to remove the JTAG cable)
- 6. On the PC, run `pgm1394` specifying the FPGA board id (rotary switch on board), as described above for [end users](wiki/FPGA-Program#updating-the-firmware-end-users); this will use the `.mcs` file that you downloaded
+ 6. On the PC, run `pgm1394` specifying the FPGA board id (rotary switch on board), as described above for [end users](#updating-the-firmware-end-users); this will use the `.mcs` file that you downloaded
  7. If programming successful, remove power from FPGA board and remove JTAG cable
