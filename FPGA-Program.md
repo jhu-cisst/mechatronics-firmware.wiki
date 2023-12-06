@@ -61,12 +61,12 @@ If this is the first board, don't forget to run `pgm1394` with the second board 
 The boards can always be programmed via the JTAG interface, which requires the following hardware and software:
 
  1. A JTAG programming cable, with standard Xilinx JTAG 14-pin 2mm connector
-   * [Digilent JTAG-HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) (recommended)
-   * [Digilent XUP-USB-JTAG](https://digilent.com/shop/xup-usb-jtag-programming-cable/) -- a bit older and more expensive
+    * [Digilent JTAG-HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) (recommended)
+    * [Digilent XUP-USB-JTAG](https://digilent.com/shop/xup-usb-jtag-programming-cable/) -- a bit older and more expensive
  2. A computer with JTAG programming software
-   * [Xilinx Vivado](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools.html) (recommended) -- you can install the full Vivado software (Vivado ML Edition), or just the Vivado Lab Edition, which is "a compact, and standalone product targeted for use in the lab environments ... [that] requires no certificate or activation license key"
-   * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
-   * [OpenOCD](https://openocd.org/) (open source)
+    * [Xilinx Vivado](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools.html) (recommended) -- you can install the full Vivado software (Vivado ML Edition), or just the Vivado Lab Edition, which is "a compact, and standalone product targeted for use in the lab environments ... [that] requires no certificate or activation license key"
+    * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
+    * [OpenOCD](https://openocd.org/) (open source)
 
 ## FPGA Firmware 
 
