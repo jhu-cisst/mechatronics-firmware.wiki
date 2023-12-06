@@ -66,7 +66,8 @@ The boards can always be programmed via the JTAG interface, which requires the f
  2. A computer with JTAG programming software
     * [Xilinx Vivado](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools.html) (recommended) -- you can install the full Vivado software (Vivado ML Edition), or just the Vivado Lab Edition, which is "a compact, and standalone product targeted for use in the lab environments ... [that] requires no certificate or activation license key"
     * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
-    * [OpenOCD](https://openocd.org/) (open source)
+    * [OpenOCD](https://openocd.org/) (open source) -- binaries are available for Linux, Mac OS and Windows
+      * Ubuntu: `sudo apt install openocd`
 
 ## FPGA Firmware 
 
