@@ -68,7 +68,7 @@ The boards can always be programmed via the JTAG interface, which requires the f
     * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
     * [OpenOCD](https://openocd.org/) (open source) -- binaries are available for Linux, Mac OS and Windows
       * Ubuntu: `sudo apt install openocd`
-    * Digilent Adept2 Software(https://digilent.com/reference/software/adept/start) (free) -- CMD/GUI tools that are available for Linux and Windows 
+    * [Digilent Adept2 Software](https://digilent.com/reference/software/adept/start) (free) -- CMD/GUI tools that are available for Linux and Windows 
 
 ## FPGA Firmware 
 
