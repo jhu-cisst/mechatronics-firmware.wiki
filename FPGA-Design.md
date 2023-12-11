@@ -34,5 +34,5 @@ The following signals are connected between **FPGA Comm** and **Board**:
 * Watchdog:
   * `wdog_timeout`: signal to indicate that watchdog has tripped, output from **FPGA Comm**
   * `wdog_clear`: signal to reset watchdog, output from **Board**
-  * `wdog_period_led`: signal to indicate whether LED should display watchdog status
-  * `wdog_period_status`: watchdog state (3-bit value)
+  * `wdog_period_led`: signal to indicate whether LED should display watchdog status, output from **FPGA Comm**
+  * `wdog_period_status`: watchdog state (3-bit value), output from **FPGA Comm**
