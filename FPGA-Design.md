@@ -56,3 +56,32 @@ The following signals are connected between **FPGA Comm** and **Board**:
   * `wdog_clear`: signal to reset watchdog, output from **Board**
   * `wdog_period_led`: signal to indicate whether LED should display watchdog status, output from **FPGA Comm**
   * `wdog_period_status`: watchdog state (3-bit value), output from **FPGA Comm**
+
+## FPGA Comm to FPGA I/O Interface
+
+The following signals are connected between **FPGA Comm** and **FPGA I/O** (I/O pins):
+
+* Firewire (Fw) Interface to TSB41AB2 PHY
+  * `data`
+  * `ctl`
+  * `lreq`
+  * `reset_phy`
+* Ethernet (Eth) Interface
+  * FPGA V2: one KSZ8851 MAC/PHY
+  * FPGA V3: two RTL8211F PHY
+* Configuration PROM, M25P16 (FPGA V1 and V2)
+    * XCCLK: output from **FPGA Comm**
+    * XMISO: output from **FPGA I/O**
+    * XMOSI: output from **FPGA Comm**
+    * XCSn: output from **FPGA Comm**
+* Board ID
+  * `board_id`: output from **FPGA I/O**
+
+## Board to FPGA I/O Interface
+
+The following signals are connected between **Board** and **FPGA I/O** (I/O pins):
+
+* IO1 Bus
+* IO2 Bus
+* Board ID
+  * `board_id`: output from **FPGA I/O**
