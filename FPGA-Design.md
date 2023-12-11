@@ -6,7 +6,7 @@ This page documents the new FPGA architecture, which is a modular design that su
 
 Following is the top-level architecture of the FPGA firmware:
 
-<div class="centered">
+<div style="textalign:center">
 <img src="assets/FPGA-TopLevel.png" alt="FPGA Top Level Design" width="500"> 
 </div>
 
