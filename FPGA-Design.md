@@ -27,8 +27,8 @@ The following signals are connected between **FPGA Comm** and **Board**:
   * `reg_waddr`: 16-bit write address bus, output from **FPGA Comm**
   * `reg_wdata`: 32-bit write data bus, output from **FPGA Comm**
   * `reg_wen`: signal to indicate that write data is valid, output from **FPGA Comm**
-  * `blk_wstart: signal to indicate start of block write, output from **FPGA Comm**
-  * `blk_wen: signal to indicate end of block (or quadlet) write, output from **FPGA Comm**
+  * `blk_wstart`: signal to indicate start of block write, output from **FPGA Comm**
+  * `blk_wen`: signal to indicate end of block (or quadlet) write, output from **FPGA Comm**
 * Timestamp
   * `timestamp`: 32-bit timestamp, output from **Board**
 * Watchdog:
