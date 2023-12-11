@@ -6,9 +6,7 @@ This page documents the new FPGA architecture, which is a modular design that su
 
 Following is the top-level architecture of the FPGA firmware:
 
-<div style="textalign:center">
-<img src="assets/FPGA-TopLevel.png" alt="FPGA Top Level Design" width="500"> 
-</div>
+<img src="assets/FPGA-TopLevel.png" alt="FPGA Top Level Design" width="500" style="text-align:center">
 
 The upper block (**FPGA I/O**) represents the physical I/O pins in the FPGA design. These I/O are assigned to either the **FPGA Comm** module (Fw, Eth, Prom) or to the **Board** module (IO1, IO2). The `ID` inputs indicate the rotary switch setting (0-F) and are provided to both modules. The FPGA I/O also includes an external clock (`CLK`, which varies between different FPGA versions) and an `LED` output. In addition to the external clock (`CLK`), the Firewire interface also includes `clk1394`, which is the Firewire clock (49.152 MHz) and is used to generate the `sysclk` that serves as the primary clock.
 
