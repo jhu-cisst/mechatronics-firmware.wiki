@@ -41,6 +41,7 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * [FPGA firmware releases](https://github.com/jhu-cisst/mechatronics-firmware/releases)
 
 ### Firmware Documentation
+* [FPGA Design](wiki/FPGA-Design)
 * [Timing Diagrams](wiki/Timing-Diagrams)
 * [FPGA Module Block Diagram](wiki/FPGA-Module-Diagram)
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
