@@ -21,6 +21,19 @@ The `CLK` and `LED` signals are generally handled in the top-level module. The `
 
 The `LED` signal drives the LED on the FPGA board, which is separate from the LEDs driven by the **Board** module. For FPGA V1 and V2, it is connected to the `pwr_enable` signal (requesting motor power to be enabled). For FPGA V3, it indicates that the 200 MHz clock from the Zynq PS is active.
 
+## FPGA Firmware Structure
+
+The above top-level view is implemented for the different board combinations as follows:
+
+|   **Top Level**   | **FPGA Comm** | **Board** | **Usage**       |
+|-------------------|---------------|-----------|-----------------|
+| FPGA1394V1-QLA.v  | FPGA1394V1.v  | QLA.v     | dVRK Controller V1 |
+| FPGA1394V2-QLA.v  | FPGA1394V2.v  | QLA.v     | dVRK Controller V2 |
+| FPGA1394V3-QLA.v  | FPGA1394V3.v  | QLA.v     | FPGA replacement in V1 or V2 above |
+| FPGA1394V3-DQLA.v | FPGA1394V3.v  | DQLA.v    | dVRK Controller V3 |
+| FPGA1394V3-DRAC.v | FPGA1394V3.v  | DRAC.v    | dVRK-Si Controller |
+| FPGA1394V3-BCFG.v | FPGA1394V3.v  | BootConfig.v | **Board** detection (or no **Board**) |
+
 ## FPGA Comm to Board Interface
 
 The following signals are connected between **FPGA Comm** and **Board**:
