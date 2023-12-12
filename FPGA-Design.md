@@ -80,7 +80,7 @@ The following signals are connected between **FPGA Comm** and **FPGA I/O** (I/O 
     * `SD`: Bidirectional 16-bit data bus
   * FPGA V3: two RTL8211F PHY (`#` is `1` or `2` below)
     * `E#_MDIO_C`: MDIO clock, output from **FPGA Comm**
-    * `E#_MDIO_D`: birectional MDIO data (directly connected in GMII to RGMII core)
+    * `E#_MDIO_D`: bidirectional MDIO data (directly connected in GMII to RGMII core)
     * `E#_RSTn`: PHY reset, output from **FPGA Comm**
     * `E#_IRQn`: Interrupt from PHY, output from **FPGA I/O**
     * `E#_RxCLK`: Receive clock from PHY, output from **FPGA I/O**
