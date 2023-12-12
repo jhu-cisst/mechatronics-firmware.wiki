@@ -41,20 +41,21 @@ The following signals are connected between **FPGA Comm** and **Board**:
 * Read Bus
   * `reg_raddr`: 16-bit read address bus, output from **FPGA Comm**
   * `reg_rdata`: 32-bit read data bus, output from **Board**
-  * `req_blk_rt_rd`: signal to indicate that real-time block read about to start, output from **FPGA Comm** when it latches `timestamp`
-  * `blk_rt_rd`: signal to indicate that real-time block read in process, output from **FPGA Comm**
+  * `reg_rwait`: indicates whether 0 (e.g., register) or 1 (e.g., memory) read wait states, output from **Board**
+  * `req_blk_rt_rd`: indicates that real-time block read about to start, output from **FPGA Comm** when it latches `timestamp`
+  * `blk_rt_rd`: indicates that real-time block read in process, output from **FPGA Comm**
 * Write Bus
   * `reg_waddr`: 16-bit write address bus, output from **FPGA Comm**
   * `reg_wdata`: 32-bit write data bus, output from **FPGA Comm**
-  * `reg_wen`: signal to indicate that write data is valid, output from **FPGA Comm**
-  * `blk_wstart`: signal to indicate start of block write, output from **FPGA Comm**
-  * `blk_wen`: signal to indicate end of block (or quadlet) write, output from **FPGA Comm**
+  * `reg_wen`: indicates that write data is valid, output from **FPGA Comm**
+  * `blk_wstart`: indicates start of block write, output from **FPGA Comm**
+  * `blk_wen`: indicates end of block (or quadlet) write, output from **FPGA Comm**
 * Timestamp
   * `timestamp`: 32-bit timestamp, output from **Board**
 * Watchdog:
-  * `wdog_timeout`: signal to indicate that watchdog has tripped, output from **FPGA Comm**
+  * `wdog_timeout`: indicates that watchdog has tripped, output from **FPGA Comm**
   * `wdog_clear`: signal to reset watchdog, output from **Board**
-  * `wdog_period_led`: signal to indicate whether LED should display watchdog status, output from **FPGA Comm**
+  * `wdog_period_led`: indicates whether LED should display watchdog status, output from **FPGA Comm**
   * `wdog_period_status`: watchdog state (3-bit value), output from **FPGA Comm**
 
 ## FPGA Comm to FPGA I/O Interface
@@ -62,26 +63,46 @@ The following signals are connected between **FPGA Comm** and **Board**:
 The following signals are connected between **FPGA Comm** and **FPGA I/O** (I/O pins):
 
 * Firewire (Fw) Interface to TSB41AB2 PHY
-  * `data`
-  * `ctl`
-  * `lreq`
-  * `reset_phy`
+  * `data`: bidirectional 8-bit data bus
+  * `ctl`: bidirectional 2-bit control bus
+  * `lreq`: link request, output from **FPGA Comm**
+  * `reset_phy`: signal to reset PHY, output from **FPGA Comm**
 * Ethernet (Eth) Interface
   * FPGA V2: one KSZ8851 MAC/PHY
-  * FPGA V3: two RTL8211F PHY
+    * `ETH_CSn`: PHY chip select, output from **FPGA Comm**
+    * `ETH_RSTn`: PHY reset, output from **FPGA Comm**
+    * `ETH_PME`: Power management event (unused), output from **FPGA I/O**
+    * `ETH_CMD`: Command for PHY register IO, output from **FPGA Comm**
+    * `ETH_8n`: Indicates whether 8 or 16 bit bus (set to 1, indicating 16-bit bus), output from **FPGA Comm**
+    * `ETH_IRQn`: Interrupt from PHY, output from **FPGA I/O**
+    * `ETH_RDn`: Read command to PHY, output from **FPGA Comm**
+    * `ETH_WRn`: Write command to PHY, output from **FPGA Comm**
+    * `SD`: Bidirectional 16-bit data bus
+  * FPGA V3: two RTL8211F PHY (`#` is `1` or `2` below)
+    * `E#_MDIO_C`: MDIO clock, output from **FPGA Comm**
+    * `E#_MDIO_D`: birectional MDIO data (directly connected in GMII to RGMII core)
+    * `E#_RSTn`: PHY reset, output from **FPGA Comm**
+    * `E#_IRQn`: Interrupt from PHY, output from **FPGA I/O**
+    * `E#_RxCLK`: Receive clock from PHY, output from **FPGA I/O**
+    * `E#_RxVAL`: Indicates that received data is valid, output from **FPGA I/O**
+    * `E#_RxD`: 4-bit bidirectional receive data bus, normally output from **FPGA I/O**, but can be driven by **FPGA Comm** during PHY reset to reconfigure
+    * `E#_TxCLK`: Transmit clock to PHY, output from **FPGA Comm**
+    * `E#_TxEN`: Transmit enable to PHY, output from **FPGA Comm**
+    * `E#_TxD`: 4-bit transmit data bus, output from **FPGA Comm**
 * Configuration PROM, M25P16 (FPGA V1 and V2)
-    * XCCLK: output from **FPGA Comm**
-    * XMISO: output from **FPGA I/O**
-    * XMOSI: output from **FPGA Comm**
-    * XCSn: output from **FPGA Comm**
+    * `XCCLK`: SPI clock, output from **FPGA Comm**
+    * `XMISO`: SPI data from PROM, output from **FPGA I/O**
+    * `XMOSI`: SPI data to PROM, output from **FPGA Comm**
+    * `XCSn`: PROM chip select, output from **FPGA Comm**
 * Board ID
-  * `board_id`: output from **FPGA I/O**
+  * `board_id`: 4-bit board switch id (0-F), output from **FPGA I/O**
 
 ## Board to FPGA I/O Interface
 
 The following signals are connected between **Board** and **FPGA I/O** (I/O pins):
 
-* IO1 Bus
-* IO2 Bus
+* IO Busses
+  * `IO1`: 32-bit (FPGA V1, V2) or 34-bit (FPGA V3) bidirectional I/O bus
+  * `IO2`: 38-bit (FPGA V1, V2) or 40-bit (FPGA V3) bidirectional I/O bus
 * Board ID
-  * `board_id`: output from **FPGA I/O**
+  * `board_id`: 4-bit board switch id (0-F), output from **FPGA I/O**
