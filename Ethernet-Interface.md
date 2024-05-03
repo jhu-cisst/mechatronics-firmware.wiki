@@ -20,7 +20,7 @@ The following figure depicts the use of the Ethernet interface between the Contr
 ![Example system setup](assets/Ethernet-Setup.png)
 
 ## Verilog Source Code
-The Ethernet interface is provided in the file `EthernetIO.v` and in the relevant link-layer (PHY) file, which is `KSZ8851.v` for FPGA V2 and `RTL8211F.v` for FPGA V3.
+The Ethernet interface is provided in the file `EthernetIO.v` and in the relevant link-layer (PHY) file, which is `KSZ8851.v` for FPGA V2 and `VirtualPhy.v` for FPGA V3. Note that FPGA V3 uses a virtual PHY because it is connected to an internal 4-port Ethernet switch.
 
 ## FireWire Changes
 

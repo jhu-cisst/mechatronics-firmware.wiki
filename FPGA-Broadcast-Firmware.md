@@ -13,25 +13,27 @@ The Amp1394 software will use PROTOCOL_SEQ_RW if any connected FPGA board has fi
 Different versions of firmware introduced substantial changes to the broadcast protocols (PROTOCOL_SEQ_R_BC_W and PROTOCOL_BC_QRW) and thus those protocols can only be used when all boards are compatible, as in the following cases:
 * All boards are Rev 4-6
 * All boards are Rev 7
-* All boards are Rev 8
+* All boards are Rev 8-9
 
 **NOTE:**
 Some FireWire cards have been reported (http://tinyurl.com/mwhq8ap) to have implementation issues and may drop packets, e.g. Ricoh R5C832 card used on Lenovo T530. Note, if you have this issue, very likely you cannot verify the firmware using _pgm1394_.
 
 
-## Broadcast Protocol 
-![Broadcast Protocol](assets/broadcast_model.png)  
-The protocol contains the following major steps  
- * PC sends special broadcast quadlet write packet to trigger broadcast read.  
- * FPGA broadcasts its status out sequentially based on node id (TDMA like)   
- * FPGA caches status locally   
- * PC uses asynchronous read to read all boards status   
- * PC does computation  
- * PC broadcasts write commands  
- * FPGA extracts command data targeted at it   
-
-NOTE: 
-* all boards are hub-capable 
+## Broadcast Protocol
+![Broadcast Protocol](assets/broadcast_model.png)
+The protocol contains the following major steps
+ * PC sends special broadcast quadlet write packet to trigger broadcast read.
+ * Each FPGA broadcasts its status out
+   * On FireWire, this is sequential based on node id (TDMA like)
+   * On Ethernet, raw multicast frames are sent and arbitration is handled by the FIFOs in the embedded Ethernet switches
+ * Each FPGA caches status locally
+ * PC reads from a single FPGA board (the **Hub** board) to obtain cached data from all boards
+   * On FireWire, any board can be the **Hub**
+   * On Ethernet, the board with the shortest number of hops to the PC is the **Hub**
+   * On Ethernet/FireWire bridge, the board directly connected to the PC is the **Hub**
+ * PC does control computation
+ * PC broadcasts (or multicasts) write commands
+ * FPGA extracts command data targeted at it
 
 ## Packet Format 
 
@@ -96,5 +98,6 @@ For firmware prior to Rev 8, four address bits [8:5] specify the FPGA board ID. 
 Firmware Rev 7+ modified the block read from Hub memory to become a contiguous read of quadlets. For example, if boards 0, 4, and 9 are the only boards connected in a system, the host PC should perform a block read of 87 quadlets (3 boards x 29 quadlets/board) to obtain the data from those boards. With previous versions of firmware, it would have been necessary to read data from at least 10 boards (to get the data for boards 0, 4 and 9). Also, with Firmware Rev 7+, reading an extra quadlet (e.g., 88 quadlets in the above example) will return timing information in the last quadlet.
 
 ## Notes for Programming 
-* Hub node is automatically set as the last board added to the board list (for Firewire). For Ethernet, the Hub node is the board that is connected to the PC via Ethernet.
-* Use _ReadAllBoardsBroadcast_ & _WriteAllBoardsBroadcast_ instead of _ReadAllBoards_ & _WriteAllBoards_
+* Hub node is automatically set as the last board added to the board list (for FireWire). For Ethernet/FireWire, the Hub node is the board that is connected to the PC via Ethernet. For Ethernet-only, the system automatically sets the Hub node based on which participating board has the shortest path to the PC.
+* For Ethernet-only, the Hub node sends an unsolicitated read packet, containing data from all boards, to the host PC. For FireWire and Ethernet/FireWire, the host PC must issue an asynchronous read command.
+* Use _ReadAllBoardsBroadcast_ & _WriteAllBoardsBroadcast_ instead of _ReadAllBoards_ & _WriteAllBoards_. Note that the _ReadAllBoards_ and _WriteAllBoards_ will call the corresponding broadcast version if a broadcast protocol is being used.
