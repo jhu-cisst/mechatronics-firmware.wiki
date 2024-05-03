@@ -21,15 +21,12 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * **feature-digital-control**: digital control on the FPGA, for QLA boards modified as described [here](https://github.com/jhu-cisst/QLA/wiki/Digital-Control-of-Motor-Current)
 
 ## Files 
-* **Generated**: generated .mcs files for programming
-* **Simulation**: test bed file + old .do file
 * **Verilog**: verilog for all modules 
-* **Chipscope**: chipscope project for debug purpose
-   * some data bus and names 
 * **ipcore_dir**: generated ip cores for any FPGA version
 * **ipcorev3_dir**: generated ip cores for FPGA V3
-* **FPGA1394V1-QLA.xise, FPGA139V2-QLA.xise**: project file  (Xilinx ISE); recommended to use CMake instead
-
+* **Simulation**: test bed files + old .do files (not actively maintained)
+* **Chipscope**: chipscope project for debug purpose (not actively maintained)
+   * some data bus and names
 
 ## Documentation
 
