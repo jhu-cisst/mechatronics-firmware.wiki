@@ -38,7 +38,7 @@ In this case, you should first run `source settings64.sh` (or `source settings32
 the MAC address of your network card (even though it does not seem to be needed for the WebPACK license) and then use your browser to
 connect to the Xilinx website. For these steps to work, either or both of the following changes may be necessary:
 1. Set the network interface to `eth0`, which is required by the license manager (otherwise, it does not find the MAC address). There are two methods to do this:
-   1. Set `GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"` in `\etc\default\grub`, invoke `update-grub` and reboot. This permanently sets your network interface to `eth0`.
+   1. Set `GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"` in `/etc/default/grub`, invoke `update-grub` and reboot. This permanently sets your network interface to `eth0`.
    2. Run the following commands to temporarily change from `any_name` to `eth0` (until next reboot):  `ip link set any_name down; ip link set any_name name eth0; ip link set eth0 up` 
 2. If you are using Firefox, the license manager may fail to launch Firefox, showing an error such as `GLIBCXX_3.4.10` not found. This can be fixed by replacing the `libstdc++.so.6` in the Xilinx `common/lib/lin64` directory with a soft link to the standard library (e.g., in `/usr/lib/x86_64-linux-gnu`). This change can be reverted after getting the license file.
 
