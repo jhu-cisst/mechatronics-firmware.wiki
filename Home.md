@@ -44,6 +44,7 @@ This is the easiest way to add images, which are stored in the _assets_ director
 * [FPGA Broadcast Firmware](wiki/FPGA-Broadcast-Firmware)
 * [Ethernet Interface Design](wiki/Ethernet-Interface)
 * [Ethernet Packet Format](wiki/Ethernet-Packet-Format)
+* [Ethernet Switch Design (FPGA V3)](wiki/Ethernet-Switch)
 
 ## Reference
 * List of Xilinx file suffixes: 
