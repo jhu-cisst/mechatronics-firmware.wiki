@@ -1,5 +1,5 @@
 ## About
-This is the firmware, written in Verilog, for the Xilinx FPGA on the FPGA1394 board, which is Spartan 6 for FPGA1394 V1, V2 and Zynq 7000 for FPGA1394 V3. It can be compiled with the Xilinx ISE software. Note that the latest Xilinx software, Vivado Design Suite, does not support the Spartan 6. While Vivado can be used to compile the firmware for the Zynq 7000, it is more convenient to keep all firmware in the same repository and use the same build tools.
+This is the firmware, written in Verilog, for the Xilinx FPGA on the FPGA1394 board, which is Spartan 6 for FPGA1394 V1, V2 and Zynq 7000 for FPGA1394 V3. All versions can be compiled with the Xilinx ISE software, and the V3 firmware can be compiled with Xilinx Vivado.
 
 See http://jhu-cisst.github.io/mechatronics/ for board details.
 
