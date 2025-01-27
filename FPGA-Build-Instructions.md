@@ -1,3 +1,7 @@
+# IMPORTANT 
+
+This page is for building with Xilinx ISE, which is the only option for the FPGA V1 and V2 firmware. The FPGA V3 firmware can be built using ISE or Vivado. Instructions for building with Vivado are forthcoming, but are similar to building with ISE.
+
 # Build using CMake
 
 Building with CMake (and the Xilinx command line tools) is straighforward if you already know how to use CMake.
