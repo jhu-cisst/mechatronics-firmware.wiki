@@ -26,9 +26,9 @@ As a result, arrays in this project can be defined starting at 0 (e.g., when imp
 
 ## Verilog Design Constructs
 
-Verilog allows many different combinations of blocking (=) and non-blocking (<=) assignments, but the FPGA design uses only the following three design patterns:
+Verilog allows many different combinations of blocking (=) and non-blocking (<=) assignments, but the FPGA design in this project uses only the following three design patterns:
 
-1. Combinatorial logic only
+### 1. Combinatorial logic only
 These are within a module scope, outside an `always` block.  Example:
 ```
 wire out;
@@ -36,7 +36,7 @@ wire in1;
 wire in2;
 assign out = in1 & in2;   // output is AND of inputs
 ```
-2. Sequential logic only (in `always` block)
+### 2. Sequential logic only (in `always` block)
 These are within an `always` block, triggered by an input clock. Example:
 ```
 wire new_value;
@@ -50,7 +50,7 @@ begin
 end
 ```
 
-3. Combinatorial logic only (in `always` block)
+### 3. Combinatorial logic only (in `always` block)
 This pattern is occasionally used to implement a multiplexer (mux), since it sometimes is more readable than using the `? :` operators. Example:
 ```
 wire select_input;
