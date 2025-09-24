@@ -68,4 +68,12 @@ end
 ```
 Note that the above example is too simple, and would be more concise using combinatorial logic (Design Construct 1), where the mux would be specified as `mux_output = select_input ? mux_input1 : mux_input0`. In that implementation, `mux_output` would be a `wire` rather than a `reg`. Another design option would be to specify `mux_input` as an array,`wire[3:0] mux_input[0:1]`, and then use subscripting, `assign mux_output = mux_input[select_input]`.
 
+## Clock Domain Crossing
 
+Clock domain crossing refers to the problem where the same signal is sampled (latched) by more than one clock. If these clocks are asynchronous, the signal setup and/or hold times can be violated, leading to metastability. The most common solution is to sample the signal with multiple flip-flops before using it in the new clock domain. In other cases, one can use dual-port RAM or a FIFO.
+
+The original FPGA design (for FPGA V1) used the Firewire clock for (nearly) everything, thereby avoiding clock domain crossing problems. The Firewire clock, typically called `sysclk`, `clk` or `clk1394`,  runs at 49.152 MHz, which has a period of 20.345 nsec.
+
+Adding Ethernet in FPGA V2 did not cause any significant clock domain crossing problems because the KSZ8851 MAC/PHY provided a FIFO interface, and thus the Firewire clock continued to be the predominant clock in the FPGA design.
+
+This changed with FPGA V3, which added two ports of Gigabit Ethernet, where a clock of 125 MHz is required. In addition, there appears to be clock domain crossing between the Zynq PS (microprocessor) and PL (FPGA). The Firewire clock is still used to run most of the functionality, but there is a significant amount of clock domain crossing for Ethernet and the EMIO interface to the processor.
