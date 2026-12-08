@@ -54,9 +54,9 @@ If this is the first board, don't forget to run `pgm1394` with the second board 
 
 **NOTE:** Once the FPGA has Firmware Rev 7+, `pgm1394` will display an option (8) to reboot and exit.  If you use this option, wait for the FPGA to reboot, then unplug and replug the Firewire cable before proceeding to program the next FPGA board.
 
-## Programming Setup (programmers only)
+## Programming the firmware (advanced)
 
-**Everything below is for experienced FPGA programmers. If you're an end user you can skip this altogether, unless you ran into a problem with the end user method above and need to use the JTAG interface to recover.**
+**Everything below is for experienced FPGA programmers. If you're an end user you can skip this altogether, unless you ran into a problem with the end user method above and need to use the JTAG interface to recover, in which case you can skip the details below and follow the recommended [OpenOCD rescue instructions](https://github.com/jhu-cisst/mechatronics-firmware/tree/main/openocd).**
 
 The boards can always be programmed via the JTAG interface, which requires the following hardware and software:
 
@@ -64,10 +64,10 @@ The boards can always be programmed via the JTAG interface, which requires the f
     * [Digilent JTAG-HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) (recommended)
     * [Digilent XUP-USB-JTAG](https://digilent.com/shop/xup-usb-jtag-programming-cable/) -- a bit older and more expensive
  2. A computer with JTAG programming software
-    * [Xilinx Vivado](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools.html) (recommended) -- you can install the full Vivado software (Vivado ML Edition), or just the Vivado Lab Edition, which is "a compact, and standalone product targeted for use in the lab environments ... [that] requires no certificate or activation license key"
-    * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
-    * [OpenOCD](https://openocd.org/) (open source) -- binaries are available for Linux, Mac OS and Windows
+    * [OpenOCD](https://openocd.org/) (open source, recommended) -- binaries are available for Linux, Mac OS and Windows
       * Ubuntu: `sudo apt install openocd`
+    * [Xilinx Vivado](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools.html) (next best option) -- you can install the full Vivado software (Vivado ML Edition), or just the Vivado Lab Edition, which is "a compact, and standalone product targeted for use in the lab environments ... [that] requires no certificate or activation license key"
+    * Xilinx ISE WebPACK tool (free) -- this is the older generation of Xilinx tools
     * [Digilent Adept2 Software](https://digilent.com/reference/software/adept/start) (free) -- CMD/GUI tools that are available for Linux and Windows 
 
 ## FPGA Firmware 
