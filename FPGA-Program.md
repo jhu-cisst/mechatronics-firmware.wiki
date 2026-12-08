@@ -77,7 +77,7 @@ The firmware files can be found in the GitHub mechatronics-firmware [Releases](h
  * `FPGA1394V1-QLA.*` for FPGA V1 (no Ethernet connector), formerly called `FPGA1394-QLA.*`
  * `FPGA1394V2-QLA.*` for FPGA V2 (one Ethernet connector), formerly called `FPGA1394Eth-QLA.*`
 
-Steps to program board:
+Steps to program board (see [here](https://github.com/jhu-cisst/mechatronics-firmware/tree/main/openocd) for complete instructions using OpenOCD):
 
  1. Download `.bit` and `.mcs` files (see above)
  2. Connect the JTAG programming cable between your PC and the FPGA board
@@ -85,6 +85,7 @@ Steps to program board:
  3. Apply power to the FPGA board
  4. Use your JTAG programming software to program the FPGA using the `.bit` file
     * For Xilinx Vivado, choose "Open Hardware Manager", followed by "Open target", "Auto Connect"
+    * For OpenOCD, follow the instructions [here](https://github.com/jhu-cisst/mechatronics-firmware/tree/main/openocd)
  5. Once the FPGA is programmed, do not turn off power; you should be able to access it via FireWire or Ethernet (there is no need to remove the JTAG cable)
  6. On the PC, run `pgm1394` specifying the FPGA board id (rotary switch on board), as described above for [end users](#updating-the-firmware-end-users); this will use the `.mcs` file that you downloaded
  7. If programming successful, remove power from FPGA board and remove JTAG cable
